@@ -1,0 +1,91 @@
+<main class="dashboard-test">
+
+  <h1>
+    Alpha Gestão
+  </h1>
+
+
+  @if (carregando) {
+
+    <p>
+      Carregando dados financeiros...
+    </p>
+
+  }
+
+
+  @if (mensagemErro) {
+
+    <p class="error-message">
+      {{ mensagemErro }}
+    </p>
+
+  }
+
+
+  @if (dashboard) {
+
+    <section>
+
+      <h2>
+        Visão geral
+      </h2>
+
+
+      <p>
+        Gasto bruto:
+        {{ dashboard.overview.total_spent | currency:'BRL' }}
+      </p>
+
+
+      <p>
+        Gasto líquido:
+        {{ dashboard.overview.net_spent | currency:'BRL' }}
+      </p>
+
+
+      <p>
+        Compras:
+        {{ dashboard.overview.total_purchases }}
+      </p>
+
+
+      <p>
+        Ticket médio:
+        {{ dashboard.overview.average_ticket | currency:'BRL' }}
+      </p>
+
+    </section>
+
+
+    <section>
+
+      <h2>
+        Insights em destaque
+      </h2>
+
+
+      @for (
+        insight of dashboard.featured_insights;
+        track insight.type
+      ) {
+
+        <article>
+
+          <h3>
+            {{ insight.title }}
+          </h3>
+
+          <p>
+            {{ insight.message }}
+          </p>
+
+        </article>
+
+      }
+
+    </section>
+
+  }
+
+</main>
