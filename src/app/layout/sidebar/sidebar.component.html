@@ -1,1 +1,82 @@
-<p>sidebar works!</p>
+<aside class="sidebar">
+
+  <div class="brand">
+
+    <div class="brand-symbol">
+      A
+    </div>
+
+
+    <div class="brand-content">
+
+      <strong>
+        Alpha
+      </strong>
+
+      <span>
+        Gestão
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <nav class="navigation">
+
+    <span class="navigation-title">
+      Principal
+    </span>
+
+
+    <div class="navigation-list">
+
+      @for (
+        item of itemsMenu;
+        track item.route
+      ) {
+
+        <a
+          class="navigation-item"
+          [routerLink]="item.route"
+          routerLinkActive="active"
+        >
+
+          <span class="navigation-icon">
+            {{ item.icon }}
+          </span>
+
+
+          <span class="navigation-label">
+            {{ item.label }}
+          </span>
+
+        </a>
+
+      }
+
+    </div>
+
+  </nav>
+
+
+  <div class="sidebar-footer">
+
+    <button
+      class="sidebar-action"
+      type="button"
+    >
+
+      <span class="navigation-icon">
+        ⚙
+      </span>
+
+      <span class="navigation-label">
+        Configurações
+      </span>
+
+    </button>
+
+  </div>
+
+</aside>

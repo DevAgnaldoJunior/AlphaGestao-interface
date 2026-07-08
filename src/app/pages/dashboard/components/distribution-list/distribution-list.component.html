@@ -1,0 +1,70 @@
+<section class="distribution-card">
+
+  <h2>
+    {{ title }}
+  </h2>
+
+
+  <div class="distribution-list">
+
+    @for (
+      item of items;
+      track item.label
+    ) {
+
+      <div class="distribution-item">
+
+        <div class="item-header">
+
+          <div>
+
+            <strong>
+              {{ item.label }}
+            </strong>
+
+            <span>
+              {{ item.transactions }}
+              transações
+            </span>
+
+          </div>
+
+
+          <div class="value">
+
+            <strong>
+              {{
+                formatCurrency(
+                  item.amount
+                )
+              }}
+            </strong>
+
+            <span>
+              {{
+                item.percentage.toFixed(1)
+              }}%
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="progress-track">
+
+          <div
+            class="progress-value"
+            [style.width.%]="item.percentage"
+          >
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

@@ -1,0 +1,66 @@
+:host {
+  display: block;
+
+  min-height: 100vh;
+}
+
+
+.app-shell {
+  display: flex;
+
+  min-height: 100vh;
+
+  background-color: var(--color-background);
+}
+
+
+.main-area {
+  display: flex;
+  flex-direction: column;
+
+  width: calc(100% - var(--sidebar-width));
+  min-height: 100vh;
+
+  margin-left: var(--sidebar-width);
+}
+
+
+.page-content {
+  flex: 1;
+
+  width: 100%;
+
+  padding: 32px;
+
+  overflow-x: hidden;
+}
+
+
+@media (max-width: 1100px) {
+
+  .main-area {
+    width: calc(
+      100% - var(--sidebar-collapsed-width)
+    );
+
+    margin-left:
+      var(--sidebar-collapsed-width);
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .main-area {
+    width: 100%;
+
+    margin-left: 0;
+  }
+
+
+  .page-content {
+    padding: 20px 16px;
+  }
+
+}

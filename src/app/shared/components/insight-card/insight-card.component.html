@@ -1,1 +1,29 @@
-<p>insight-card works!</p>
+<article
+  class="insight-card"
+  [class.warning]="
+    insight.severity === 'atencao'
+  "
+>
+
+  <span
+    class="severity"
+    [class.warning]="
+      insight.severity === 'atencao'
+    "
+  >
+
+    {{ severityLabel }}
+
+  </span>
+
+
+  <h3>
+    {{ insight.title }}
+  </h3>
+
+
+  <p>
+    {{ insight.message }}
+  </p>
+
+</article>

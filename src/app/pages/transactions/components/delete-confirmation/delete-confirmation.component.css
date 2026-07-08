@@ -1,0 +1,133 @@
+.modal-backdrop {
+  position: fixed;
+
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background-color: rgba(16, 24, 40, 0.55);
+
+  backdrop-filter: blur(2px);
+
+  z-index: 1100;
+}
+
+
+.confirmation-card {
+  width: min(
+    440px,
+    100%
+  );
+
+  padding: 28px;
+
+  border-radius: 18px;
+
+  background-color: var(--color-surface);
+
+  text-align: center;
+
+  box-shadow:
+    0 24px 48px rgba(16, 24, 40, 0.2);
+}
+
+
+.warning-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 52px;
+  height: 52px;
+
+  margin: 0 auto 18px;
+
+  border-radius: 50%;
+
+  background-color: #fef3f2;
+
+  color: var(--color-danger);
+
+  font-size: 22px;
+  font-weight: 700;
+}
+
+
+h2 {
+  margin-bottom: 10px;
+
+  font-size: 20px;
+}
+
+
+p {
+  margin-bottom: 24px;
+
+  color: var(--color-text-secondary);
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+
+p strong {
+  color: var(--color-text-primary);
+}
+
+
+.actions {
+  display: flex;
+  justify-content: center;
+
+  gap: 10px;
+}
+
+
+.secondary-button,
+.danger-button {
+  height: 42px;
+
+  padding: 0 16px;
+
+  border-radius: 9px;
+
+  font-weight: 600;
+}
+
+
+.secondary-button {
+  border: 1px solid var(--color-border);
+
+  background-color: #ffffff;
+
+  color: var(--color-text-primary);
+}
+
+
+.danger-button {
+  border: none;
+
+  background-color: var(--color-danger);
+
+  color: #ffffff;
+}
+
+
+@media (max-width: 480px) {
+
+  .actions {
+    flex-direction: column-reverse;
+  }
+
+
+  .secondary-button,
+  .danger-button {
+    width: 100%;
+  }
+
+}

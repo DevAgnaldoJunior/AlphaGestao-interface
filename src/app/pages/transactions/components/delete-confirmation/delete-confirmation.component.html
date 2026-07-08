@@ -1,0 +1,69 @@
+@if (
+  open
+  &&
+  transaction
+) {
+
+  <div
+    class="modal-backdrop"
+    (click)="cancelar.emit()"
+  >
+
+    <section
+      class="confirmation-card"
+      (click)="$event.stopPropagation()"
+    >
+
+      <div class="warning-icon">
+        !
+      </div>
+
+
+      <h2>
+        Excluir transação?
+      </h2>
+
+
+      <p>
+        A transação
+        <strong>
+          {{ transaction.description }}
+        </strong>
+        no valor de
+        <strong>
+          {{
+            formatarMoeda(
+              transaction.amount
+            )
+          }}
+        </strong>
+        será removida permanentemente.
+      </p>
+
+
+      <div class="actions">
+
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="cancelar.emit()"
+        >
+          Cancelar
+        </button>
+
+
+        <button
+          type="button"
+          class="danger-button"
+          (click)="confirmar.emit()"
+        >
+          Excluir transação
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+}

@@ -1,1 +1,141 @@
-<p>transactions works!</p>
+<section class="transactions-page">
+
+  <header class="page-header">
+
+    <div>
+
+      <h1>
+        Transações
+      </h1>
+
+      <p>
+        Consulte, filtre e gerencie suas movimentações financeiras.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="new-transaction-button"
+      (click)="abrirCadastro()"
+    >
+      + Nova transação
+    </button>
+
+  </header>
+
+
+  @if (mensagemSucesso) {
+
+    <div class="feedback-message success">
+
+      {{ mensagemSucesso }}
+
+    </div>
+
+  }
+
+
+  @if (mensagemErro) {
+
+    <div class="feedback-message error">
+
+      {{ mensagemErro }}
+
+    </div>
+
+  }
+
+
+  <app-transaction-filters
+    (aplicarFiltros)="aplicarFiltros($event)"
+    (limparFiltros)="limparFiltros()"
+  />
+
+
+  @if (carregando) {
+
+    <app-loading />
+
+  }
+
+
+  @if (
+    !carregando
+    &&
+    resposta
+  ) {
+
+    <section class="summary-bar">
+
+      <div>
+
+        <span>
+          Transações encontradas
+        </span>
+
+        <strong>
+          {{ resposta.total_transactions }}
+        </strong>
+
+      </div>
+
+
+      <div>
+
+        <span>
+          Soma dos valores
+        </span>
+
+        <strong>
+          {{
+            formatarMoeda(
+              resposta.total_amount
+            )
+          }}
+        </strong>
+
+      </div>
+
+    </section>
+
+
+    @if (
+      resposta.transactions.length > 0
+    ) {
+
+      <app-transaction-table
+        [transactions]="resposta.transactions"
+        (editar)="abrirEdicao($event)"
+        (excluir)="solicitarExclusao($event)"
+      />
+
+    } @else {
+
+      <app-empty-state
+        title="Nenhuma transação encontrada"
+        message="Não existem transações para os filtros selecionados."
+      />
+
+    }
+
+  }
+
+
+  <app-transaction-form
+    [open]="formularioAberto"
+    [transaction]="transacaoEmEdicao"
+    (fechar)="fecharFormulario()"
+    (salvar)="salvarTransacao($event)"
+  />
+
+
+  <app-delete-confirmation
+    [open]="confirmacaoExclusaoAberta"
+    [transaction]="transacaoParaExcluir"
+    (cancelar)="cancelarExclusao()"
+    (confirmar)="confirmarExclusao()"
+  />
+
+</section>

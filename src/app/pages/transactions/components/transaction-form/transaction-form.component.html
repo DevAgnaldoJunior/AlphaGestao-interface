@@ -1,0 +1,257 @@
+@if (open) {
+
+  <div
+    class="modal-backdrop"
+    (click)="fecharModal()"
+  >
+
+    <section
+      class="modal-card"
+      (click)="$event.stopPropagation()"
+    >
+
+      <header class="modal-header">
+
+        <div>
+
+          <h2>
+
+            @if (modoEdicao) {
+
+              Editar transação
+
+            } @else {
+
+              Nova transação
+
+            }
+
+          </h2>
+
+          <p>
+
+            @if (modoEdicao) {
+
+              Atualize as informações da transação.
+
+            } @else {
+
+              Cadastre um novo lançamento financeiro.
+
+            }
+
+          </p>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="close-button"
+          aria-label="Fechar"
+          (click)="fecharModal()"
+        >
+          ×
+        </button>
+
+      </header>
+
+
+      <div class="form-grid">
+
+        @if (!modoEdicao) {
+
+          <div class="form-field">
+
+            <label for="transactionDate">
+              Data
+            </label>
+
+            <input
+              id="transactionDate"
+              type="date"
+              [(ngModel)]="transactionDate"
+            >
+
+          </div>
+
+
+          <div class="form-field">
+
+            <label for="invoiceId">
+              Fatura
+            </label>
+
+            <input
+              id="invoiceId"
+              type="number"
+              placeholder="Opcional"
+              [(ngModel)]="invoiceId"
+            >
+
+            <small>
+              Deixe vazio para lançamento avulso.
+            </small>
+
+          </div>
+
+        }
+
+
+        <div class="form-field">
+
+          <label for="transactionCard">
+            Final do cartão
+          </label>
+
+          <input
+            id="transactionCard"
+            type="text"
+            maxlength="4"
+            placeholder="Ex.: 3825"
+            [(ngModel)]="card"
+          >
+
+        </div>
+
+
+        <div class="form-field">
+
+          <label for="transactionAmount">
+            Valor
+          </label>
+
+          <input
+            id="transactionAmount"
+            type="number"
+            min="0.01"
+            step="0.01"
+            placeholder="0,00"
+            [(ngModel)]="amount"
+          >
+
+        </div>
+
+
+        <div class="form-field full-width">
+
+          <label for="transactionDescription">
+            Descrição
+          </label>
+
+          <input
+            id="transactionDescription"
+            type="text"
+            placeholder="Descrição da transação"
+            [(ngModel)]="description"
+          >
+
+        </div>
+
+
+        <div class="form-field">
+
+          <label for="transactionCategory">
+            Categoria
+          </label>
+
+          <select
+            id="transactionCategory"
+            [(ngModel)]="category"
+          >
+
+            <option value="">
+              Selecione
+            </option>
+
+
+            @for (
+              categoryItem of categories;
+              track categoryItem
+            ) {
+
+              <option [value]="categoryItem">
+
+                {{ categoryItem }}
+
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+
+        @if (modoEdicao) {
+
+          <div class="form-field">
+
+            <label for="transactionType">
+              Tipo
+            </label>
+
+            <select
+              id="transactionType"
+              [(ngModel)]="type"
+            >
+
+              @for (
+                typeItem of transactionTypes;
+                track typeItem.value
+              ) {
+
+                <option [value]="typeItem.value">
+
+                  {{ typeItem.label }}
+
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+        }
+
+      </div>
+
+
+      <footer class="modal-actions">
+
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="fecharModal()"
+        >
+          Cancelar
+        </button>
+
+
+        <button
+          type="button"
+          class="primary-button"
+          [disabled]="!validarFormulario()"
+          (click)="confirmar()"
+        >
+
+          @if (modoEdicao) {
+
+            Salvar alterações
+
+          } @else {
+
+            Cadastrar transação
+
+          }
+
+        </button>
+
+      </footer>
+
+    </section>
+
+  </div>
+
+}

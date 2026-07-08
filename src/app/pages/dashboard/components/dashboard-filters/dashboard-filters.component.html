@@ -1,0 +1,118 @@
+<section class="filters">
+
+  <div class="filter-field">
+
+    <label for="startDate">
+      Data inicial
+    </label>
+
+    <input
+      id="startDate"
+      type="date"
+      [(ngModel)]="startDate"
+    >
+
+  </div>
+
+
+  <div class="filter-field">
+
+    <label for="endDate">
+      Data final
+    </label>
+
+    <input
+      id="endDate"
+      type="date"
+      [(ngModel)]="endDate"
+    >
+
+  </div>
+
+
+  <div class="filter-field">
+
+    <label for="card">
+      Cartão
+    </label>
+
+    <select
+      id="card"
+      [(ngModel)]="card"
+    >
+
+      <option value="">
+        Todos
+      </option>
+
+
+      @for (
+        cardItem of cards;
+        track cardItem
+      ) {
+
+        <option [value]="cardItem">
+          Final {{ cardItem }}
+        </option>
+
+      }
+
+    </select>
+
+  </div>
+
+
+  <div class="filter-field">
+
+    <label for="category">
+      Categoria
+    </label>
+
+    <select
+      id="category"
+      [(ngModel)]="category"
+    >
+
+      <option value="">
+        Todas
+      </option>
+
+
+      @for (
+        categoryItem of categories;
+        track categoryItem
+      ) {
+
+        <option [value]="categoryItem">
+          {{ categoryItem }}
+        </option>
+
+      }
+
+    </select>
+
+  </div>
+
+
+  <div class="filter-actions">
+
+    <button
+      type="button"
+      class="secondary-button"
+      (click)="limpar()"
+    >
+      Limpar
+    </button>
+
+
+    <button
+      type="button"
+      class="primary-button"
+      (click)="aplicar()"
+    >
+      Aplicar
+    </button>
+
+  </div>
+
+</section>

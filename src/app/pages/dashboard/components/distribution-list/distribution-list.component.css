@@ -1,0 +1,88 @@
+.distribution-card {
+  height: 100%;
+
+  padding: 24px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+
+  background-color: var(--color-surface);
+
+  box-shadow: var(--shadow-card);
+}
+
+
+h2 {
+  margin-bottom: 22px;
+
+  font-size: 17px;
+}
+
+
+.distribution-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+
+.distribution-item {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+
+  gap: 16px;
+}
+
+
+.item-header > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+
+strong {
+  font-size: 13px;
+}
+
+
+span {
+  color: var(--color-text-secondary);
+
+  font-size: 11px;
+}
+
+
+.value {
+  text-align: right;
+}
+
+
+.progress-track {
+  height: 7px;
+
+  border-radius: 20px;
+
+  background-color: var(--color-primary-soft);
+
+  overflow: hidden;
+}
+
+
+.progress-value {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background-color: var(--color-primary);
+}

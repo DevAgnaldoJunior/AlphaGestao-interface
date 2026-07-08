@@ -39,6 +39,7 @@ export class DashboardService {
     HttpClient
   );
 
+
   private readonly apiUrl =
     `${environment.apiUrl}/dashboard`;
 
@@ -51,6 +52,7 @@ export class DashboardService {
 
 
     if (filters?.invoiceId !== undefined) {
+
       params = params.set(
         'invoice_id',
         filters.invoiceId.toString()
@@ -59,6 +61,7 @@ export class DashboardService {
 
 
     if (filters?.card) {
+
       params = params.set(
         'card',
         filters.card
@@ -67,6 +70,7 @@ export class DashboardService {
 
 
     if (filters?.category) {
+
       params = params.set(
         'category',
         filters.category
@@ -75,6 +79,7 @@ export class DashboardService {
 
 
     if (filters?.startDate) {
+
       params = params.set(
         'start_date',
         filters.startDate
@@ -83,6 +88,7 @@ export class DashboardService {
 
 
     if (filters?.endDate) {
+
       params = params.set(
         'end_date',
         filters.endDate

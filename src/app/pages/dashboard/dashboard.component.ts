@@ -5,30 +5,69 @@ import {
 } from '@angular/core';
 
 import {
-  CommonModule
-} from '@angular/common';
-
-import {
   DashboardResponse
 } from '../../core/models/dashboard.model';
 
 import {
+  DashboardQueryFilters,
   DashboardService
 } from '../../core/services/dashboard.service';
+
+import {
+  MetricCardComponent
+} from '../../shared/components/metric-card/metric-card.component';
+
+import {
+  InsightCardComponent
+} from '../../shared/components/insight-card/insight-card.component';
+
+import {
+  LoadingComponent
+} from '../../shared/components/loading/loading.component';
+
+import {
+  EmptyStateComponent
+} from '../../shared/components/empty-state/empty-state.component';
+
+import {
+  DashboardFiltersComponent
+} from './components/dashboard-filters/dashboard-filters.component';
+
+import {
+  DistributionListComponent,
+  DistributionListItem
+} from './components/distribution-list/distribution-list.component';
+
+import {
+  MerchantRankingComponent
+} from './components/merchant-ranking/merchant-ranking.component';
+
+import {
+  BehaviorSummaryComponent
+} from './components/behavior-summary/behavior-summary.component';
 
 
 @Component({
   selector: 'app-dashboard',
 
+  standalone: true,
+
   imports: [
-    CommonModule
+    MetricCardComponent,
+    InsightCardComponent,
+    LoadingComponent,
+    EmptyStateComponent,
+    DashboardFiltersComponent,
+    DistributionListComponent,
+    MerchantRankingComponent,
+    BehaviorSummaryComponent
   ],
 
   templateUrl: './dashboard.component.html',
 
   styleUrl: './dashboard.component.css'
 })
-export class Dashboard implements OnInit {
+export class DashboardComponent implements OnInit {
 
   private readonly dashboardService = inject(
     DashboardService
@@ -48,7 +87,9 @@ export class Dashboard implements OnInit {
   }
 
 
-  carregarDashboard(): void {
+  carregarDashboard(
+    filters?: DashboardQueryFilters
+  ): void {
 
     this.carregando = true;
 
@@ -56,7 +97,7 @@ export class Dashboard implements OnInit {
 
 
     this.dashboardService
-      .buscarDashboard()
+      .buscarDashboard(filters)
       .subscribe({
 
         next: (response) => {
@@ -64,11 +105,6 @@ export class Dashboard implements OnInit {
           this.dashboard = response;
 
           this.carregando = false;
-
-          console.log(
-            'Dashboard recebido:',
-            response
-          );
         },
 
 
@@ -79,11 +115,106 @@ export class Dashboard implements OnInit {
             error
           );
 
+          this.dashboard = null;
+
           this.mensagemErro =
-            'Não foi possível carregar o dashboard.';
+            'Não foi possível carregar os dados financeiros.';
 
           this.carregando = false;
         }
       });
   }
+
+
+  aplicarFiltros(
+    filters: DashboardQueryFilters
+  ): void {
+
+    this.carregarDashboard(
+      filters
+    );
+  }
+
+
+  limparFiltros(): void {
+
+    this.carregarDashboard();
+  }
+
+
+  formatarMoeda(
+    value: number
+  ): string {
+
+    return new Intl.NumberFormat(
+      'pt-BR',
+      {
+        style: 'currency',
+        currency: 'BRL'
+      }
+    ).format(value);
+  }
+
+
+  get itensCategorias():
+    DistributionListItem[] {
+
+    if (!this.dashboard) {
+
+      return [];
+    }
+
+
+    return this.dashboard
+      .category_distribution
+      .map(item => ({
+
+        label: item.category,
+
+        amount: item.total_amount,
+
+        percentage: item.percentage,
+
+        transactions:
+          item.total_transactions
+
+      }));
+  }
+
+
+  get itensCartoes():
+    DistributionListItem[] {
+
+    if (!this.dashboard) {
+
+      return [];
+    }
+
+
+    return this.dashboard
+      .card_distribution
+      .map(item => ({
+
+        label: `Final ${item.card}`,
+
+        amount: item.total_amount,
+
+        percentage: item.percentage,
+
+        transactions:
+          item.total_transactions
+
+      }));
+  }
+
+
+  get possuiDados(): boolean {
+
+    return (
+      this.dashboard !== null
+      &&
+      this.dashboard.overview.total_purchases > 0
+    );
+  }
+
 }

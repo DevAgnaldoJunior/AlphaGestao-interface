@@ -1,91 +1,320 @@
-<main class="dashboard-test">
+<section class="dashboard-page">
 
-  <h1>
-    Alpha Gestão
-  </h1>
+  <header class="page-header">
+
+    <div class="page-heading">
+
+      <h1>
+        Dashboard
+      </h1>
+
+      <p>
+        Acompanhe seus gastos, padrões e principais pontos de atenção.
+      </p>
+
+    </div>
+
+  </header>
+
+
+  <app-dashboard-filters
+    (aplicarFiltros)="aplicarFiltros($event)"
+    (limparFiltros)="limparFiltros()"
+  />
 
 
   @if (carregando) {
 
-    <p>
-      Carregando dados financeiros...
-    </p>
+    <app-loading />
 
   }
 
 
-  @if (mensagemErro) {
+  @if (
+    !carregando
+    &&
+    mensagemErro
+  ) {
 
-    <p class="error-message">
-      {{ mensagemErro }}
-    </p>
+    <app-empty-state
+      title="Não foi possível carregar o dashboard"
+      [message]="mensagemErro"
+    />
 
   }
 
 
-  @if (dashboard) {
+  @if (
+    !carregando
+    &&
+    dashboard
+    &&
+    possuiDados
+  ) {
 
-    <section>
+    <section class="metrics-grid">
 
-      <h2>
-        Visão geral
-      </h2>
-
-
-      <p>
-        Gasto bruto:
-        {{ dashboard.overview.total_spent | currency:'BRL' }}
-      </p>
-
-
-      <p>
-        Gasto líquido:
-        {{ dashboard.overview.net_spent | currency:'BRL' }}
-      </p>
-
-
-      <p>
-        Compras:
-        {{ dashboard.overview.total_purchases }}
-      </p>
+      <app-metric-card
+        title="Gasto bruto"
+        [value]="
+          formatarMoeda(
+            dashboard.overview.total_spent
+          )
+        "
+        description="Total das compras do período"
+        icon="R$"
+      />
 
 
-      <p>
-        Ticket médio:
-        {{ dashboard.overview.average_ticket | currency:'BRL' }}
-      </p>
+      <app-metric-card
+        title="Gasto líquido"
+        [value]="
+          formatarMoeda(
+            dashboard.overview.net_spent
+          )
+        "
+        description="Após considerar os estornos"
+        icon="↘"
+      />
+
+
+      <app-metric-card
+        title="Total de compras"
+        [value]="
+          dashboard
+            .overview
+            .total_purchases
+            .toString()
+        "
+        description="Quantidade de compras analisadas"
+        icon="#"
+      />
+
+
+      <app-metric-card
+        title="Ticket médio"
+        [value]="
+          formatarMoeda(
+            dashboard.overview.average_ticket
+          )
+        "
+        description="Valor médio por compra"
+        icon="Ø"
+      />
 
     </section>
 
 
-    <section>
+    @if (
+      dashboard.overview.largest_purchase;
+      as largestPurchase
+    ) {
 
-      <h2>
-        Insights em destaque
-      </h2>
+      <section class="largest-purchase-card">
+
+        <div class="largest-purchase-content">
+
+          <div class="largest-purchase-label">
+
+            <span class="eyebrow">
+              Maior compra do período
+            </span>
 
 
-      @for (
-        insight of dashboard.featured_insights;
-        track insight.type
-      ) {
+            <h2>
+              {{ largestPurchase.description }}
+            </h2>
 
-        <article>
 
-          <h3>
-            {{ insight.title }}
-          </h3>
+            <div class="largest-purchase-meta">
+
+              <span>
+                {{ largestPurchase.category }}
+              </span>
+
+
+              @if (largestPurchase.date) {
+
+                <span>
+                  {{ largestPurchase.date }}
+                </span>
+
+              }
+
+            </div>
+
+          </div>
+
+
+          <strong class="largest-purchase-value">
+
+            {{
+              formatarMoeda(
+                largestPurchase.amount
+              )
+            }}
+
+          </strong>
+
+        </div>
+
+      </section>
+
+    }
+
+
+    <section class="content-section">
+
+      <div class="section-header">
+
+        <div>
+
+          <h2>
+            Distribuição dos gastos
+          </h2>
 
           <p>
-            {{ insight.message }}
+            Veja como suas despesas estão divididas no período analisado.
           </p>
 
-        </article>
+        </div>
 
-      }
+      </div>
+
+
+      <div class="distribution-grid">
+
+        <app-distribution-list
+          title="Por categoria"
+          [items]="itensCategorias"
+        />
+
+
+        <app-distribution-list
+          title="Por cartão"
+          [items]="itensCartoes"
+        />
+
+      </div>
 
     </section>
 
+
+    <section class="analysis-grid">
+
+      <app-merchant-ranking
+        [merchants]="dashboard.merchant_ranking"
+      />
+
+
+      <app-behavior-summary
+        [behavior]="dashboard.behavior"
+      />
+
+    </section>
+
+
+    @if (
+      dashboard.featured_insights.length > 0
+    ) {
+
+      <section class="content-section">
+
+        <div class="section-header">
+
+          <div>
+
+            <h2>
+              Insights em destaque
+            </h2>
+
+            <p>
+              Análises priorizadas com base no comportamento dos seus gastos.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="insights-grid">
+
+          @for (
+            insight of dashboard.featured_insights;
+            track insight.type
+          ) {
+
+            <app-insight-card
+              [insight]="insight"
+            />
+
+          }
+
+        </div>
+
+      </section>
+
+    }
+
+
+    @if (
+      dashboard.additional_insights.length > 0
+    ) {
+
+      <section class="content-section">
+
+        <div class="section-header">
+
+          <div>
+
+            <h2>
+              Outras análises
+            </h2>
+
+            <p>
+              Informações complementares encontradas no período.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="insights-grid">
+
+          @for (
+            insight of dashboard.additional_insights;
+            track insight.type
+          ) {
+
+            <app-insight-card
+              [insight]="insight"
+            />
+
+          }
+
+        </div>
+
+      </section>
+
+    }
+
   }
 
-</main>
+
+  @if (
+    !carregando
+    &&
+    dashboard
+    &&
+    !possuiDados
+  ) {
+
+    <app-empty-state
+      title="Nenhuma compra encontrada"
+      message="Não existem compras para os filtros selecionados. Ajuste os filtros ou importe uma nova fatura."
+    />
+
+  }
+
+</section>

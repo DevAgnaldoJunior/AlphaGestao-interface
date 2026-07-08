@@ -10,6 +10,8 @@ import {
 @Component({
   selector: 'app-root',
 
+  standalone: true,
+
   imports: [
     RouterOutlet
   ],
@@ -18,5 +20,6 @@ import {
 
   styleUrl: './app.component.css'
 })
-export class App {
+export class AppComponent {
+
 }

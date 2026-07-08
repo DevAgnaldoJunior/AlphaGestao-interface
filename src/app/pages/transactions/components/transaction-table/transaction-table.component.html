@@ -1,0 +1,206 @@
+<section class="table-card">
+
+  <div class="table-wrapper">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>
+            Data
+          </th>
+
+          <th>
+            Descrição
+          </th>
+
+          <th>
+            Categoria
+          </th>
+
+          <th>
+            Cartão
+          </th>
+
+          <th>
+            Tipo
+          </th>
+
+          <th>
+            Origem
+          </th>
+
+          <th class="value-column">
+            Valor
+          </th>
+
+          <th class="actions-column">
+            Ações
+          </th>
+
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+        @for (
+          transaction of transactions;
+          track transaction.id
+        ) {
+
+          <tr>
+
+            <td class="date-cell">
+
+              {{ transaction.date }}
+
+            </td>
+
+
+            <td class="description-cell">
+
+              <strong>
+                {{ transaction.description }}
+              </strong>
+
+            </td>
+
+
+            <td>
+
+              <span class="category-badge">
+
+                {{ transaction.category }}
+
+              </span>
+
+            </td>
+
+
+            <td>
+
+              @if (transaction.card) {
+
+                <span class="card-number">
+
+                  •••• {{ transaction.card }}
+
+                </span>
+
+              } @else {
+
+                <span class="empty-value">
+                  —
+                </span>
+
+              }
+
+            </td>
+
+
+            <td>
+
+              <span
+                class="type-badge"
+                [class.refund]="
+                  transaction.type === 'estorno'
+                "
+                [class.payment]="
+                  transaction.type === 'pagamento'
+                "
+                [class.financing]="
+                  transaction.type === 'financiamento'
+                "
+              >
+
+                {{
+                  obterRotuloTipo(
+                    transaction.type
+                  )
+                }}
+
+              </span>
+
+            </td>
+
+
+            <td>
+
+              <span
+                class="origin-badge"
+                [class.manual]="
+                  transaction.origin
+                  ===
+                  'lancamento_avulso'
+                "
+              >
+
+                {{
+                  obterRotuloOrigem(
+                    transaction.origin
+                  )
+                }}
+
+              </span>
+
+            </td>
+
+
+            <td
+              class="value-column"
+              [class.negative-value]="
+                transaction.type === 'estorno'
+              "
+            >
+
+              {{
+                formatarMoeda(
+                  transaction.amount
+                )
+              }}
+
+            </td>
+
+
+            <td class="actions-column">
+
+              <div class="actions">
+
+                <button
+                  type="button"
+                  class="action-button"
+                  title="Editar transação"
+                  (click)="editar.emit(transaction)"
+                >
+                  Editar
+                </button>
+
+
+                <button
+                  type="button"
+                  class="action-button delete"
+                  title="Excluir transação"
+                  (click)="excluir.emit(transaction)"
+                >
+                  Excluir
+                </button>
+
+              </div>
+
+            </td>
+
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>

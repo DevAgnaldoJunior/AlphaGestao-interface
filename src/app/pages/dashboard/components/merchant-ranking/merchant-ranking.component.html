@@ -1,0 +1,72 @@
+<section class="ranking-card">
+
+  <div class="header">
+
+    <h2>
+      Estabelecimentos mais frequentes
+    </h2>
+
+    <p>
+      Onde suas compras mais se repetem.
+    </p>
+
+  </div>
+
+
+  <div class="ranking-list">
+
+    @for (
+      merchant of merchants;
+      track merchant.merchant;
+      let position = $index
+    ) {
+
+      <div class="ranking-item">
+
+        <span class="position">
+          {{ position + 1 }}
+        </span>
+
+
+        <div class="merchant-info">
+
+          <strong>
+            {{ merchant.merchant }}
+          </strong>
+
+          <span>
+            {{ merchant.total_transactions }}
+            transações
+          </span>
+
+        </div>
+
+
+        <div class="merchant-value">
+
+          <strong>
+            {{
+              formatCurrency(
+                merchant.total_amount
+              )
+            }}
+          </strong>
+
+          <span>
+            Média:
+            {{
+              formatCurrency(
+                merchant.average_ticket
+              )
+            }}
+          </span>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

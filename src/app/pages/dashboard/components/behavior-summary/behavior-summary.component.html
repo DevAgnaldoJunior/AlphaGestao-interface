@@ -1,0 +1,186 @@
+<section class="behavior-card">
+
+  <div class="header">
+
+    <h2>
+      Comportamento financeiro
+    </h2>
+
+    <p>
+      Indicadores relevantes do período analisado.
+    </p>
+
+  </div>
+
+
+  <div class="behavior-list">
+
+    <div class="behavior-item">
+
+      <div>
+
+        <strong>
+          Pequenas compras
+        </strong>
+
+        <span>
+          Até
+          {{
+            formatCurrency(
+              behavior
+                .small_purchases
+                .threshold
+            )
+          }}
+        </span>
+
+      </div>
+
+
+      <div class="value">
+
+        <strong>
+          {{
+            behavior
+              .small_purchases
+              .total_transactions
+          }}
+        </strong>
+
+        <span>
+          {{
+            formatCurrency(
+              behavior
+                .small_purchases
+                .total_amount
+            )
+          }}
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="behavior-item">
+
+      <div>
+
+        <strong>
+          Estornos
+        </strong>
+
+        <span>
+          Valores devolvidos
+        </span>
+
+      </div>
+
+
+      <div class="value">
+
+        <strong>
+          {{
+            behavior
+              .refunds
+              .total_transactions
+          }}
+        </strong>
+
+        <span>
+          {{
+            formatCurrency(
+              behavior
+                .refunds
+                .total_amount
+            )
+          }}
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="behavior-item">
+
+      <div>
+
+        <strong>
+          Financiamentos
+        </strong>
+
+        <span>
+          Lançamentos identificados
+        </span>
+
+      </div>
+
+
+      <div class="value">
+
+        <strong>
+          {{
+            behavior
+              .financing
+              .total_transactions
+          }}
+        </strong>
+
+        <span>
+          {{
+            formatCurrency(
+              behavior
+                .financing
+                .total_amount
+            )
+          }}
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <div class="behavior-item">
+
+      <div>
+
+        <strong>
+          Sem cartão identificado
+        </strong>
+
+        <span>
+          Participação no total
+        </span>
+
+      </div>
+
+
+      <div class="value">
+
+        <strong>
+          {{
+            behavior
+              .purchases_without_card
+              .percentage_of_spending
+          }}%
+        </strong>
+
+        <span>
+          {{
+            formatCurrency(
+              behavior
+                .purchases_without_card
+                .total_amount
+            )
+          }}
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

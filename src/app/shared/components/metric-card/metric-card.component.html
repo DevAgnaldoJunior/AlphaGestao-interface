@@ -1,1 +1,34 @@
-<p>metric-card works!</p>
+<article class="metric-card">
+
+  <div class="metric-header">
+
+    <span class="metric-title">
+      {{ title }}
+    </span>
+
+
+    @if (icon) {
+
+      <div class="metric-icon">
+        {{ icon }}
+      </div>
+
+    }
+
+  </div>
+
+
+  <strong class="metric-value">
+    {{ value }}
+  </strong>
+
+
+  @if (description) {
+
+    <span class="metric-description">
+      {{ description }}
+    </span>
+
+  }
+
+</article>

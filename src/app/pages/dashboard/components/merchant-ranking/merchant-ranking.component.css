@@ -1,0 +1,109 @@
+.ranking-card {
+  height: 100%;
+
+  padding: 24px;
+
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+
+  background-color: var(--color-surface);
+
+  box-shadow: var(--shadow-card);
+}
+
+
+.header {
+  margin-bottom: 18px;
+}
+
+
+.header h2 {
+  margin-bottom: 5px;
+
+  font-size: 17px;
+}
+
+
+.header p {
+  margin-bottom: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: 12px;
+}
+
+
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.ranking-item {
+  display: grid;
+
+  grid-template-columns:
+    32px
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 14px 0;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+
+.ranking-item:last-child {
+  border-bottom: none;
+}
+
+
+.position {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  border-radius: 8px;
+
+  background-color: var(--color-primary-soft);
+
+  color: var(--color-primary);
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+.merchant-info,
+.merchant-value {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+
+.merchant-info strong,
+.merchant-value strong {
+  font-size: 13px;
+}
+
+
+.merchant-info span,
+.merchant-value span {
+  color: var(--color-text-secondary);
+
+  font-size: 11px;
+}
+
+
+.merchant-value {
+  text-align: right;
+}
