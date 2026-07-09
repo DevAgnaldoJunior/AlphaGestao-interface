@@ -1,6 +1,7 @@
 import {
   Component,
   EventEmitter,
+  Input,
   Output
 } from '@angular/core';
 
@@ -9,6 +10,7 @@ import {
 } from '@angular/forms';
 
 import {
+  TransactionFilterOptions,
   TransactionFilters,
   TransactionType
 } from '../../../../core/models/transaction.model';
@@ -23,11 +25,17 @@ import {
     FormsModule
   ],
 
-  templateUrl: './transaction-filters.component.html',
+  templateUrl:
+    './transaction-filters.component.html',
 
-  styleUrl: './transaction-filters.component.css'
+  styleUrl:
+    './transaction-filters.component.css'
 })
 export class TransactionFiltersComponent {
+
+  @Input()
+  options: TransactionFilterOptions | null = null;
+
 
   @Output()
   aplicarFiltros =
@@ -50,54 +58,24 @@ export class TransactionFiltersComponent {
   type: TransactionType | '' = '';
 
 
-  readonly cards = [
-    '7724',
-    '3825',
-    '1788',
-    '8360'
-  ];
+  readonly typeLabels:
+    Record<TransactionType, string> = {
 
+    compra: 'Compra',
 
-  readonly categories = [
-    'Alimentação',
-    'Combustível',
-    'Compras',
-    'Lazer',
-    'Outros',
-    'Serviços',
-    'Transporte'
-  ];
+    estorno: 'Estorno',
 
+    pagamento: 'Pagamento',
 
-  readonly transactionTypes: {
-    value: TransactionType;
-    label: string;
-  }[] = [
-    {
-      value: 'compra',
-      label: 'Compra'
-    },
+    financiamento: 'Financiamento'
 
-    {
-      value: 'estorno',
-      label: 'Estorno'
-    },
-
-    {
-      value: 'pagamento',
-      label: 'Pagamento'
-    },
-
-    {
-      value: 'financiamento',
-      label: 'Financiamento'
-    }
-  ];
+  };
 
 
   aplicar(): void {
 
-    const filters: TransactionFilters = {};
+    const filters:
+      TransactionFilters = {};
 
 
     if (this.startDate) {

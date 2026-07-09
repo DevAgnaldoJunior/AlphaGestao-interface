@@ -1,6 +1,6 @@
-<section class="page">
+<section class="invoices-page">
 
-  <div class="page-header">
+  <header class="page-header">
 
     <div>
 
@@ -9,32 +9,101 @@
       </h1>
 
       <p>
-        Importe e acompanhe suas faturas processadas.
+        Importe, consulte e gerencie
+        suas faturas de cartão.
       </p>
 
     </div>
 
+  </header>
 
-    <button
-      type="button"
-      class="primary-button"
+
+  @if (mensagemSucesso) {
+
+    <div
+      class="feedback-message success"
     >
-      Importar fatura
-    </button>
 
-  </div>
+      {{ mensagemSucesso }}
+
+    </div>
+
+  }
 
 
-  <div class="placeholder-card">
+  @if (mensagemErro) {
 
-    <h2>
-      Histórico de faturas
-    </h2>
+    <div
+      class="feedback-message error"
+    >
 
-    <p>
-      As faturas importadas serão exibidas nesta área.
-    </p>
+      {{ mensagemErro }}
 
-  </div>
+    </div>
+
+  }
+
+
+  <app-invoice-upload
+    [importing]="importando"
+    (importar)="importarFatura($event)"
+  />
+
+
+  @if (
+    carregando
+    ||
+    carregandoDetalhes
+  ) {
+
+    <app-loading />
+
+  }
+
+
+  @if (
+    !carregando
+    &&
+    invoices.length > 0
+  ) {
+
+    <app-invoice-list
+      [invoices]="invoices"
+      (visualizar)="abrirDetalhes($event)"
+      (excluir)="solicitarExclusao($event)"
+    />
+
+  }
+
+
+  @if (
+    !carregando
+    &&
+    invoices.length === 0
+  ) {
+
+    <app-empty-state
+      title="Nenhuma fatura importada"
+      message="Importe seu primeiro PDF de fatura para começar a análise."
+    />
+
+  }
+
+
+  <app-invoice-details
+  [open]="detalhesAbertos"
+  [invoice]="faturaSelecionada"
+  (fechar)="fecharDetalhes()"
+  (visualizarTransacoes)="visualizarTransacoesDaFatura($event)"
+/>
+
+
+  <app-invoice-delete-confirmation
+    [open]="confirmacaoExclusaoAberta"
+    [invoice]="faturaParaExcluir"
+    [deleting]="excluindo"
+    (cancelar)="cancelarExclusao()"
+    (confirmar)="confirmarExclusao()"
+  />
 
 </section>

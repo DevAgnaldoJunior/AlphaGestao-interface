@@ -5,9 +5,15 @@ import {
 } from '@angular/core';
 
 import {
+  ActivatedRoute,
+  Router
+} from '@angular/router';
+
+import {
   Transaction,
   TransactionFilterResponse,
-  TransactionFilters
+  TransactionFilters,
+  TransactionFilterOptions
 } from '../../core/models/transaction.model';
 
 import {
@@ -39,6 +45,7 @@ import {
   DeleteConfirmationComponent
 } from './components/delete-confirmation/delete-confirmation.component';
 
+
 @Component({
   selector: 'app-transactions',
 
@@ -53,47 +60,123 @@ import {
     DeleteConfirmationComponent
   ],
 
-  templateUrl: './transactions.component.html',
+  templateUrl:
+    './transactions.component.html',
 
-  styleUrl: './transactions.component.css'
+  styleUrl:
+    './transactions.component.css'
 })
 export class TransactionsComponent
   implements OnInit {
 
-  private readonly transactionsService = inject(
-    TransactionsService
-  );
+  private readonly transactionsService =
+    inject(TransactionsService);
 
 
-  resposta: TransactionFilterResponse | null = null;
+  private readonly route =
+    inject(ActivatedRoute);
+
+
+  private readonly router =
+    inject(Router);
+
+
+  resposta:
+    TransactionFilterResponse | null = null;
+
+  opcoesFiltros:
+    TransactionFilterOptions | null = null;
 
   carregando = true;
 
   salvando = false;
+
 
   mensagemErro = '';
 
   mensagemSucesso = '';
 
 
-  filtrosAtuais: TransactionFilters = {};
+  filtrosAtuais:
+    TransactionFilters = {};
 
 
   formularioAberto = false;
 
-  transacaoEmEdicao: Transaction | null = null;
+  transacaoEmEdicao:
+    Transaction | null = null;
 
 
   confirmacaoExclusaoAberta = false;
 
-  transacaoParaExcluir: Transaction | null = null;
+  transacaoParaExcluir:
+    Transaction | null = null;
 
 
   ngOnInit(): void {
 
-    this.carregarTransacoes();
+    this.carregarOpcoesDosFiltros();
+
+    this.route.queryParamMap.subscribe(
+      params => {
+
+        const invoiceIdParam =
+          params.get('invoiceId');
+
+
+        if (invoiceIdParam) {
+
+          const invoiceId =
+            Number(invoiceIdParam);
+
+
+          if (!Number.isNaN(invoiceId)) {
+
+            this.filtrosAtuais = {
+              invoiceId
+            };
+
+
+            this.carregarTransacoes(
+              this.filtrosAtuais
+            );
+
+
+            return;
+          }
+        }
+
+
+        this.filtrosAtuais = {};
+
+        this.carregarTransacoes();
+      }
+    );
   }
 
+  carregarOpcoesDosFiltros(): void {
+
+    this.transactionsService
+      .buscarOpcoesDosFiltros()
+      .subscribe({
+
+        next: (response) => {
+
+          this.opcoesFiltros =
+            response;
+        },
+
+
+        error: (error) => {
+
+          console.error(
+            'Erro ao carregar opções dos filtros:',
+            error
+          );
+        }
+
+      });
+  }
 
   carregarTransacoes(
     filters?: TransactionFilters
@@ -110,9 +193,12 @@ export class TransactionsComponent
 
         next: (response) => {
 
-          this.resposta = response;
+          this.resposta =
+            response;
 
-          this.carregando = false;
+
+          this.carregando =
+            false;
         },
 
 
@@ -123,11 +209,15 @@ export class TransactionsComponent
             error
           );
 
+
           this.mensagemErro =
             'Não foi possível carregar as transações.';
 
-          this.carregando = false;
+
+          this.carregando =
+            false;
         }
+
       });
   }
 
@@ -136,29 +226,88 @@ export class TransactionsComponent
     filters: TransactionFilters
   ): void {
 
-    this.filtrosAtuais = filters;
+    this.filtrosAtuais = {
+      ...filters
+    };
+
+
+    this.atualizarUrlDosFiltros();
+
 
     this.carregarTransacoes(
       this.filtrosAtuais
     );
   }
 
+    
 
   limparFiltros(): void {
 
     this.filtrosAtuais = {};
 
-    this.carregarTransacoes();
+
+    this.router.navigate(
+      [],
+      {
+        relativeTo: this.route,
+
+        queryParams: {}
+      }
+    );
+  }
+
+
+  atualizarUrlDosFiltros(): void {
+
+    this.router.navigate(
+      [],
+      {
+        relativeTo: this.route,
+
+        queryParams: {
+          invoiceId:
+            this.filtrosAtuais.invoiceId
+            ?? null,
+
+          card:
+            this.filtrosAtuais.card
+            ?? null,
+
+          category:
+            this.filtrosAtuais.category
+            ?? null,
+
+          type:
+            this.filtrosAtuais.type
+            ?? null,
+
+          startDate:
+            this.filtrosAtuais.startDate
+            ?? null,
+
+          endDate:
+            this.filtrosAtuais.endDate
+            ?? null
+        },
+
+        queryParamsHandling: 'merge'
+      }
+    );
   }
 
 
   abrirCadastro(): void {
 
-    this.transacaoEmEdicao = null;
+    this.transacaoEmEdicao =
+      null;
 
-    this.formularioAberto = true;
 
-    this.mensagemSucesso = '';
+    this.formularioAberto =
+      true;
+
+
+    this.mensagemSucesso =
+      '';
   }
 
 
@@ -169,17 +318,24 @@ export class TransactionsComponent
     this.transacaoEmEdicao =
       transaction;
 
-    this.formularioAberto = true;
 
-    this.mensagemSucesso = '';
+    this.formularioAberto =
+      true;
+
+
+    this.mensagemSucesso =
+      '';
   }
 
 
   fecharFormulario(): void {
 
-    this.formularioAberto = false;
+    this.formularioAberto =
+      false;
 
-    this.transacaoEmEdicao = null;
+
+    this.transacaoEmEdicao =
+      null;
   }
 
 
@@ -208,12 +364,16 @@ export class TransactionsComponent
 
           next: () => {
 
-            this.salvando = false;
+            this.salvando =
+              false;
+
 
             this.fecharFormulario();
 
+
             this.mensagemSucesso =
               'Transação cadastrada com sucesso.';
+
 
             this.carregarTransacoes(
               this.filtrosAtuais
@@ -228,11 +388,15 @@ export class TransactionsComponent
               error
             );
 
-            this.salvando = false;
+
+            this.salvando =
+              false;
+
 
             this.mensagemErro =
               'Não foi possível cadastrar a transação.';
           }
+
         });
 
 
@@ -257,12 +421,16 @@ export class TransactionsComponent
 
           next: () => {
 
-            this.salvando = false;
+            this.salvando =
+              false;
+
 
             this.fecharFormulario();
 
+
             this.mensagemSucesso =
               'Transação atualizada com sucesso.';
+
 
             this.carregarTransacoes(
               this.filtrosAtuais
@@ -277,11 +445,15 @@ export class TransactionsComponent
               error
             );
 
-            this.salvando = false;
+
+            this.salvando =
+              false;
+
 
             this.mensagemErro =
               'Não foi possível atualizar a transação.';
           }
+
         });
     }
   }
@@ -294,6 +466,7 @@ export class TransactionsComponent
     this.transacaoParaExcluir =
       transaction;
 
+
     this.confirmacaoExclusaoAberta =
       true;
   }
@@ -304,7 +477,9 @@ export class TransactionsComponent
     this.confirmacaoExclusaoAberta =
       false;
 
-    this.transacaoParaExcluir = null;
+
+    this.transacaoParaExcluir =
+      null;
   }
 
 
@@ -334,8 +509,10 @@ export class TransactionsComponent
 
           this.cancelarExclusao();
 
+
           this.mensagemSucesso =
             'Transação excluída com sucesso.';
+
 
           this.carregarTransacoes(
             this.filtrosAtuais
@@ -350,11 +527,14 @@ export class TransactionsComponent
             error
           );
 
+
           this.mensagemErro =
             'Não foi possível excluir a transação.';
 
+
           this.cancelarExclusao();
         }
+
       });
   }
 

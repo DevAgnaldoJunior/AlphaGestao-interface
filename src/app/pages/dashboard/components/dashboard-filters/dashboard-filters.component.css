@@ -1,8 +1,8 @@
-.filters {
+.filters-card {
   display: grid;
 
   grid-template-columns:
-    repeat(4, minmax(140px, 1fr))
+    repeat(4, minmax(170px, 1fr))
     auto;
 
   align-items: end;
@@ -11,12 +11,14 @@
 
   padding: 18px;
 
-  margin-bottom: 28px;
+  margin-bottom: 22px;
 
   border: 1px solid var(--color-border);
   border-radius: 14px;
 
   background-color: var(--color-surface);
+
+  box-shadow: var(--shadow-card);
 }
 
 
@@ -25,20 +27,23 @@
   flex-direction: column;
 
   gap: 7px;
+
+  min-width: 0;
 }
 
 
-label {
+.filter-field label {
   color: var(--color-text-secondary);
 
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
 }
 
 
-input,
-select {
+.filter-field input,
+.filter-field select {
   width: 100%;
+
   height: 42px;
 
   padding: 0 12px;
@@ -50,12 +55,18 @@ select {
 
   color: var(--color-text-primary);
 
+  font-size: 12px;
+
   outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 
-input:focus,
-select:focus {
+.filter-field input:focus,
+.filter-field select:focus {
   border-color: var(--color-primary);
 
   box-shadow:
@@ -63,40 +74,43 @@ select:focus {
 }
 
 
+.filter-field input:hover,
+.filter-field select:hover {
+  border-color: #cfd4dc;
+}
+
+
 .filter-actions {
   display: flex;
+  align-items: center;
 
   gap: 8px;
 }
 
 
-.primary-button,
-.secondary-button {
+.clear-button,
+.apply-button {
   height: 42px;
 
-  padding: 0 15px;
+  padding: 0 16px;
 
   border-radius: 9px;
 
+  font-size: 12px;
   font-weight: 600;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 
-.primary-button {
-  border: none;
-
-  background-color: var(--color-primary);
-
-  color: #ffffff;
-}
-
-
-.primary-button:hover {
-  background-color: var(--color-primary-hover);
-}
-
-
-.secondary-button {
+.clear-button {
   border: 1px solid var(--color-border);
 
   background-color: #ffffff;
@@ -105,16 +119,30 @@ select:focus {
 }
 
 
-.secondary-button:hover {
+.clear-button:hover {
   background-color: var(--color-background);
 }
 
 
-@media (max-width: 1250px) {
+.apply-button {
+  border: none;
 
-  .filters {
+  background-color: var(--color-primary);
+
+  color: #ffffff;
+}
+
+
+.apply-button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+
+@media (max-width: 1200px) {
+
+  .filters-card {
     grid-template-columns:
-      repeat(2, minmax(180px, 1fr));
+      repeat(2, minmax(220px, 1fr));
   }
 
 
@@ -129,15 +157,25 @@ select:focus {
 
 @media (max-width: 650px) {
 
-  .filters {
+  .filters-card {
     grid-template-columns: 1fr;
+
+    padding: 16px;
   }
 
 
   .filter-actions {
     grid-column: auto;
 
-    flex-direction: column;
+    flex-direction: column-reverse;
+
+    align-items: stretch;
+  }
+
+
+  .clear-button,
+  .apply-button {
+    width: 100%;
   }
 
 }

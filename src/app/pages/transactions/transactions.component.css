@@ -1,8 +1,6 @@
 .transactions-page {
   width: 100%;
-
   max-width: 1600px;
-
   margin: 0 auto;
 }
 
@@ -19,7 +17,7 @@
 
 
 .page-header h1 {
-  margin-bottom: 6px;
+  margin: 0 0 6px;
 
   font-size: 28px;
   font-weight: 700;
@@ -29,7 +27,7 @@
 
 
 .page-header p {
-  margin-bottom: 0;
+  margin: 0;
 
   color: var(--color-text-secondary);
 
@@ -52,6 +50,8 @@
   font-weight: 600;
 
   white-space: nowrap;
+
+  cursor: pointer;
 }
 
 
@@ -86,6 +86,76 @@
   background-color: #fef3f2;
 
   color: #b42318;
+}
+
+
+.active-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 14px 16px;
+
+  margin-bottom: 18px;
+
+  border: 1px solid #c7d7fe;
+  border-radius: 10px;
+
+  background-color: var(--color-primary-soft);
+}
+
+
+.active-context > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+
+.active-context span {
+  color: var(--color-text-secondary);
+
+  font-size: 10px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.05em;
+}
+
+
+.active-context strong {
+  color: var(--color-primary);
+
+  font-size: 13px;
+}
+
+
+.active-context button {
+  height: 36px;
+
+  padding: 0 12px;
+
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+
+  background-color: #ffffff;
+
+  color: var(--color-primary);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+.active-context button:hover {
+  background-color: var(--color-primary);
+
+  color: #ffffff;
 }
 
 
@@ -135,6 +205,17 @@
 
 
   .new-transaction-button {
+    width: 100%;
+  }
+
+
+  .active-context {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+
+  .active-context button {
     width: 100%;
   }
 

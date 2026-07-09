@@ -22,7 +22,8 @@ import {
   TransactionDeleteResponse,
   TransactionFilterResponse,
   TransactionFilters,
-  TransactionUpdateRequest
+  TransactionUpdateRequest,
+  TransactionFilterOptions,
 } from '../models/transaction.model';
 
 
@@ -160,4 +161,13 @@ export class TransactionsService {
     );
   }
 
+  buscarOpcoesDosFiltros():
+  Observable<TransactionFilterOptions> {
+
+  return this.http.get<TransactionFilterOptions>(
+    `${this.apiUrl}/filter-options`
+  );
 }
+
+}
+

@@ -1,0 +1,375 @@
+@if (
+  open
+  &&
+  invoice
+) {
+
+  <div
+    class="modal-backdrop"
+    (click)="fechar.emit()"
+  >
+
+    <section
+      class="details-panel"
+      (click)="$event.stopPropagation()"
+    >
+
+      <header class="details-header">
+
+        <div>
+
+          <span class="eyebrow">
+            Detalhes da fatura
+          </span>
+
+          <h2>
+            {{ invoice.filename }}
+          </h2>
+
+          <p>
+            {{ invoice.invoice.period_start || '—' }}
+            a
+            {{ invoice.invoice.period_end || '—' }}
+          </p>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="close-button"
+          aria-label="Fechar"
+          (click)="fechar.emit()"
+        >
+          ×
+        </button>
+
+      </header>
+
+
+      <div class="details-content">
+
+        <section class="overview-grid">
+
+          <article class="overview-card">
+
+            <span>
+              Valor total
+            </span>
+
+            <strong>
+              {{
+                formatarMoeda(
+                  invoice.invoice.total_amount
+                )
+              }}
+            </strong>
+
+          </article>
+
+
+          <article class="overview-card">
+
+            <span>
+              Vencimento
+            </span>
+
+            <strong>
+              {{ invoice.invoice.due_date || '—' }}
+            </strong>
+
+          </article>
+
+
+          <article class="overview-card">
+
+            <span>
+              Transações
+            </span>
+
+            <strong>
+              {{ invoice.total_transactions }}
+            </strong>
+
+          </article>
+
+        </section>
+
+
+        <section class="summary-section">
+
+          <div class="section-title">
+
+            <h3>
+              Resumo dos lançamentos
+            </h3>
+
+          </div>
+
+
+          <div class="summary-grid">
+
+            <article>
+
+              <span>
+                Compras
+              </span>
+
+              <strong>
+                {{ invoice.summary.compra }}
+              </strong>
+
+            </article>
+
+
+            <article>
+
+              <span>
+                Estornos
+              </span>
+
+              <strong>
+                {{ invoice.summary.estorno }}
+              </strong>
+
+            </article>
+
+
+            <article>
+
+              <span>
+                Pagamentos
+              </span>
+
+              <strong>
+                {{ invoice.summary.pagamento }}
+              </strong>
+
+            </article>
+
+
+            <article>
+
+              <span>
+                Financiamentos
+              </span>
+
+              <strong>
+                {{ invoice.summary.financiamento }}
+              </strong>
+
+            </article>
+
+          </div>
+
+        </section>
+
+
+        <section class="category-section">
+
+          <div class="section-title">
+
+            <h3>
+              Distribuição por categoria
+            </h3>
+
+          </div>
+
+
+          <div class="category-list">
+
+            @for (
+              item of invoice.category_summary;
+              track item.category
+            ) {
+
+              <div class="category-item">
+
+                <div>
+
+                  <strong>
+                    {{ item.category }}
+                  </strong>
+
+                  <span>
+
+                    {{ item.total_transactions }}
+
+                    @if (
+                      item.total_transactions === 1
+                    ) {
+
+                      transação
+
+                    } @else {
+
+                      transações
+
+                    }
+
+                  </span>
+
+                </div>
+
+
+                <strong>
+                  {{
+                    formatarMoeda(
+                      item.total_amount
+                    )
+                  }}
+                </strong>
+
+              </div>
+
+            }
+
+          </div>
+
+        </section>
+
+
+        <section class="transactions-section">
+
+          <div class="section-title transactions-title">
+
+            <div>
+
+              <h3>
+                Transações da fatura
+              </h3>
+
+              <span>
+                {{ invoice.total_transactions }} registros
+              </span>
+
+            </div>
+
+
+            <button
+              type="button"
+              class="view-all-button"
+              (click)="abrirTransacoesDaFatura()"
+            >
+              Ver todas as transações
+            </button>
+
+          </div>
+
+
+          <div class="table-wrapper">
+
+            <table>
+
+              <thead>
+
+                <tr>
+
+                  <th>Data</th>
+
+                  <th>Descrição</th>
+
+                  <th>Categoria</th>
+
+                  <th>Cartão</th>
+
+                  <th>Tipo</th>
+
+                  <th>Valor</th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody>
+
+                @for (
+                  transaction of invoice.transactions;
+                  track transaction.id
+                ) {
+
+                  <tr>
+
+                    <td>
+                      {{ transaction.date }}
+                    </td>
+
+
+                    <td class="description-cell">
+                      {{ transaction.description }}
+                    </td>
+
+
+                    <td>
+                      {{ transaction.category }}
+                    </td>
+
+
+                    <td>
+
+                      @if (transaction.card) {
+
+                        •••• {{ transaction.card }}
+
+                      } @else {
+
+                        —
+
+                      }
+
+                    </td>
+
+
+                    <td>
+
+                      <span
+                        class="type-badge"
+                        [class.refund]="transaction.type === 'estorno'"
+                        [class.payment]="transaction.type === 'pagamento'"
+                        [class.financing]="transaction.type === 'financiamento'"
+                      >
+
+                        {{
+                          obterRotuloTipo(
+                            transaction.type
+                          )
+                        }}
+
+                      </span>
+
+                    </td>
+
+
+                    <td
+                      class="amount-cell"
+                      [class.negative]="transaction.amount < 0"
+                    >
+
+                      {{
+                        formatarMoeda(
+                          transaction.amount
+                        )
+                      }}
+
+                    </td>
+
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </section>
+
+  </div>
+
+}

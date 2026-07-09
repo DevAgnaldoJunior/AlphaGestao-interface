@@ -1,0 +1,152 @@
+<section class="invoice-section">
+
+  <div class="section-header">
+
+    <div>
+
+      <h2>
+        Faturas importadas
+      </h2>
+
+      <p>
+        Consulte e gerencie o histórico
+        das faturas processadas.
+      </p>
+
+    </div>
+
+
+    <span class="invoice-count">
+
+      {{ invoices.length }}
+
+      @if (invoices.length === 1) {
+
+        fatura
+
+      } @else {
+
+        faturas
+
+      }
+
+    </span>
+
+  </div>
+
+
+  <div class="invoice-grid">
+
+    @for (
+      invoice of invoices;
+      track invoice.id
+    ) {
+
+      <article class="invoice-card">
+
+        <div class="card-header">
+
+          <div class="invoice-file-icon">
+            PDF
+          </div>
+
+
+          <div class="invoice-file">
+
+            <strong>
+              {{ invoice.filename }}
+            </strong>
+
+            <span>
+              Vencimento:
+              {{
+                invoice.due_date
+                ||
+                'Não informado'
+              }}
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="invoice-value">
+
+          <span>
+            Valor da fatura
+          </span>
+
+          <strong>
+            {{
+              formatarMoeda(
+                invoice.total_amount
+              )
+            }}
+          </strong>
+
+        </div>
+
+
+        <div class="invoice-metadata">
+
+          <div>
+
+            <span>
+              Período
+            </span>
+
+            <strong>
+              {{ obterPeriodo(invoice) }}
+            </strong>
+
+          </div>
+
+
+          <div>
+
+            <span>
+              Transações
+            </span>
+
+            <strong>
+              {{
+                invoice.total_transactions
+              }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <div class="card-actions">
+
+          <button
+            type="button"
+            class="details-button"
+            (click)="visualizar.emit(invoice.id)"
+          >
+            Ver detalhes
+          </button>
+
+
+          <button
+            type="button"
+            class="delete-button"
+            aria-label="Excluir fatura"
+            title="Excluir fatura"
+            (click)="excluir.emit(invoice)"
+          >
+            Excluir
+          </button>
+
+        </div>
+
+      </article>
+
+    }
+
+  </div>
+
+</section>

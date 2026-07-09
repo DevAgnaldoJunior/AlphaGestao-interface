@@ -1,6 +1,7 @@
 import {
   Component,
   EventEmitter,
+  Input,
   Output
 } from '@angular/core';
 
@@ -12,6 +13,10 @@ import {
   DashboardQueryFilters
 } from '../../../../core/services/dashboard.service';
 
+import {
+  TransactionFilterOptions
+} from '../../../../core/models/transaction.model';
+
 
 @Component({
   selector: 'app-dashboard-filters',
@@ -22,11 +27,17 @@ import {
     FormsModule
   ],
 
-  templateUrl: './dashboard-filters.component.html',
+  templateUrl:
+    './dashboard-filters.component.html',
 
-  styleUrl: './dashboard-filters.component.css'
+  styleUrl:
+    './dashboard-filters.component.css'
 })
 export class DashboardFiltersComponent {
+
+  @Input()
+  options: TransactionFilterOptions | null = null;
+
 
   @Output()
   aplicarFiltros =
@@ -47,28 +58,10 @@ export class DashboardFiltersComponent {
   category = '';
 
 
-  readonly cards = [
-    '7724',
-    '3825',
-    '1788',
-    '8360'
-  ];
-
-
-  readonly categories = [
-    'Alimentação',
-    'Combustível',
-    'Compras',
-    'Lazer',
-    'Outros',
-    'Serviços',
-    'Transporte'
-  ];
-
-
   aplicar(): void {
 
-    const filters: DashboardQueryFilters = {};
+    const filters:
+      DashboardQueryFilters = {};
 
 
     if (this.startDate) {

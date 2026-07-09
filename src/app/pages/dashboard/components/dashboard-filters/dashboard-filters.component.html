@@ -1,14 +1,16 @@
-<section class="filters">
+<section class="filters-card">
 
   <div class="filter-field">
 
-    <label for="startDate">
+    <label for="dashboardStartDate">
       Data inicial
     </label>
 
     <input
-      id="startDate"
+      id="dashboardStartDate"
       type="date"
+      [min]="options?.min_date || null"
+      [max]="options?.max_date || null"
       [(ngModel)]="startDate"
     >
 
@@ -17,13 +19,15 @@
 
   <div class="filter-field">
 
-    <label for="endDate">
+    <label for="dashboardEndDate">
       Data final
     </label>
 
     <input
-      id="endDate"
+      id="dashboardEndDate"
       type="date"
+      [min]="options?.min_date || null"
+      [max]="options?.max_date || null"
       [(ngModel)]="endDate"
     >
 
@@ -32,12 +36,12 @@
 
   <div class="filter-field">
 
-    <label for="card">
+    <label for="dashboardCard">
       Cartão
     </label>
 
     <select
-      id="card"
+      id="dashboardCard"
       [(ngModel)]="card"
     >
 
@@ -47,12 +51,14 @@
 
 
       @for (
-        cardItem of cards;
+        cardItem of options?.cards || [];
         track cardItem
       ) {
 
         <option [value]="cardItem">
-          Final {{ cardItem }}
+
+          •••• {{ cardItem }}
+
         </option>
 
       }
@@ -64,12 +70,12 @@
 
   <div class="filter-field">
 
-    <label for="category">
+    <label for="dashboardCategory">
       Categoria
     </label>
 
     <select
-      id="category"
+      id="dashboardCategory"
       [(ngModel)]="category"
     >
 
@@ -79,12 +85,14 @@
 
 
       @for (
-        categoryItem of categories;
+        categoryItem of options?.categories || [];
         track categoryItem
       ) {
 
         <option [value]="categoryItem">
+
           {{ categoryItem }}
+
         </option>
 
       }
@@ -98,7 +106,7 @@
 
     <button
       type="button"
-      class="secondary-button"
+      class="clear-button"
       (click)="limpar()"
     >
       Limpar
@@ -107,7 +115,7 @@
 
     <button
       type="button"
-      class="primary-button"
+      class="apply-button"
       (click)="aplicar()"
     >
       Aplicar

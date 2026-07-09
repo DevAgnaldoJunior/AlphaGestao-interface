@@ -18,6 +18,8 @@ export interface Transaction {
 
   date: string;
 
+  transaction_date: string | null;
+
   card: string | null;
 
   description: string;
@@ -33,7 +35,6 @@ export interface Transaction {
   page: number;
 
 }
-
 
 export interface TransactionFilters {
 
@@ -129,5 +130,19 @@ export interface TransactionDeleteResponse {
   message: string;
 
   transaction_id: number;
+
+}
+
+export interface TransactionFilterOptions {
+
+  cards: string[];
+
+  categories: string[];
+
+  types: TransactionType[];
+
+  min_date: string | null;
+
+  max_date: string | null;
 
 }

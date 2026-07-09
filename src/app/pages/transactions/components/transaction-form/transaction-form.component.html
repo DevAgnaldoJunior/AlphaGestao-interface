@@ -59,22 +59,22 @@
 
       <div class="form-grid">
 
+        <div class="form-field">
+
+          <label for="transactionDate">
+            Data
+          </label>
+
+          <input
+            id="transactionDate"
+            type="date"
+            [(ngModel)]="transactionDate"
+          >
+
+        </div>
+
+
         @if (!modoEdicao) {
-
-          <div class="form-field">
-
-            <label for="transactionDate">
-              Data
-            </label>
-
-            <input
-              id="transactionDate"
-              type="date"
-              [(ngModel)]="transactionDate"
-            >
-
-          </div>
-
 
           <div class="form-field">
 

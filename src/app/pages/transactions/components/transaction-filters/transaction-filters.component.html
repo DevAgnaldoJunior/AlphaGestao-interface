@@ -2,13 +2,15 @@
 
   <div class="filter-field">
 
-    <label for="transactionStartDate">
+    <label for="startDate">
       Data inicial
     </label>
 
     <input
-      id="transactionStartDate"
+      id="startDate"
       type="date"
+      [min]="options?.min_date || null"
+      [max]="options?.max_date || null"
       [(ngModel)]="startDate"
     >
 
@@ -17,13 +19,15 @@
 
   <div class="filter-field">
 
-    <label for="transactionEndDate">
+    <label for="endDate">
       Data final
     </label>
 
     <input
-      id="transactionEndDate"
+      id="endDate"
       type="date"
+      [min]="options?.min_date || null"
+      [max]="options?.max_date || null"
       [(ngModel)]="endDate"
     >
 
@@ -32,12 +36,12 @@
 
   <div class="filter-field">
 
-    <label for="transactionCard">
+    <label for="card">
       Cartão
     </label>
 
     <select
-      id="transactionCard"
+      id="card"
       [(ngModel)]="card"
     >
 
@@ -47,12 +51,14 @@
 
 
       @for (
-        cardItem of cards;
+        cardItem of options?.cards || [];
         track cardItem
       ) {
 
         <option [value]="cardItem">
-          Final {{ cardItem }}
+
+          •••• {{ cardItem }}
+
         </option>
 
       }
@@ -64,12 +70,12 @@
 
   <div class="filter-field">
 
-    <label for="transactionCategory">
+    <label for="category">
       Categoria
     </label>
 
     <select
-      id="transactionCategory"
+      id="category"
       [(ngModel)]="category"
     >
 
@@ -79,12 +85,14 @@
 
 
       @for (
-        categoryItem of categories;
+        categoryItem of options?.categories || [];
         track categoryItem
       ) {
 
         <option [value]="categoryItem">
+
           {{ categoryItem }}
+
         </option>
 
       }
@@ -96,12 +104,12 @@
 
   <div class="filter-field">
 
-    <label for="transactionType">
+    <label for="type">
       Tipo
     </label>
 
     <select
-      id="transactionType"
+      id="type"
       [(ngModel)]="type"
     >
 
@@ -111,12 +119,14 @@
 
 
       @for (
-        typeItem of transactionTypes;
-        track typeItem.value
+        typeItem of options?.types || [];
+        track typeItem
       ) {
 
-        <option [value]="typeItem.value">
-          {{ typeItem.label }}
+        <option [value]="typeItem">
+
+          {{ typeLabels[typeItem] }}
+
         </option>
 
       }
@@ -130,7 +140,7 @@
 
     <button
       type="button"
-      class="secondary-button"
+      class="clear-button"
       (click)="limpar()"
     >
       Limpar
@@ -139,7 +149,7 @@
 
     <button
       type="button"
-      class="primary-button"
+      class="apply-button"
       (click)="aplicar()"
     >
       Aplicar

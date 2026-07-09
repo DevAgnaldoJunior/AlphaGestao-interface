@@ -142,40 +142,42 @@ export class TransactionFormComponent
 
   preencherFormulario(): void {
 
-    if (!this.transaction) {
+  if (!this.transaction) {
 
-      this.limparFormulario();
+    this.limparFormulario();
 
-      return;
-    }
-
-
-    this.invoiceId =
-      this.transaction.invoice_id;
-
-
-    this.transactionDate = '';
-
-
-    this.card =
-      this.transaction.card ?? '';
-
-
-    this.description =
-      this.transaction.description;
-
-
-    this.amount =
-      this.transaction.amount;
-
-
-    this.category =
-      this.transaction.category;
-
-
-    this.type =
-      this.transaction.type;
+    return;
   }
+
+
+  this.invoiceId =
+    this.transaction.invoice_id;
+
+
+  this.transactionDate =
+    this.transaction.transaction_date ?? '';
+
+
+  this.card =
+    this.transaction.card ?? '';
+
+
+  this.description =
+    this.transaction.description;
+
+
+  this.amount =
+    this.transaction.amount;
+
+
+  this.category =
+    this.transaction.category;
+
+
+  this.type =
+    this.transaction.type;
+
+}
 
 
   limparFormulario(): void {
@@ -198,11 +200,7 @@ export class TransactionFormComponent
 
   validarFormulario(): boolean {
 
-    if (
-      !this.modoEdicao
-      &&
-      !this.transactionDate
-    ) {
+    if (!this.transactionDate) {
 
       return false;
     }
@@ -259,20 +257,25 @@ export class TransactionFormComponent
       const updateData:
         TransactionUpdateRequest = {
 
-        card: this.card,
+          transaction_date:
+            this.transactionDate,
 
-        description:
-          this.description.trim(),
+          card:
+            this.card,
 
-        amount:
-          this.amount ?? 0,
+          description:
+            this.description.trim(),
 
-        category:
-          this.category,
+          amount:
+            this.amount ?? 0,
 
-        type:
-          this.type
-      };
+          category:
+            this.category,
+
+          type:
+            this.type
+
+        };
 
 
       if (this.transactionDate) {

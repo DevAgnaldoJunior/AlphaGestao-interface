@@ -25,6 +25,34 @@
 
   </header>
 
+  @if (filtrosAtuais.invoiceId) {
+
+  <div class="active-context">
+
+    <div>
+
+      <span>
+        Visualização filtrada
+      </span>
+
+      <strong>
+        Transações da fatura #{{ filtrosAtuais.invoiceId }}
+      </strong>
+
+    </div>
+
+
+    <button
+      type="button"
+      (click)="limparFiltros()"
+    >
+      Ver todas as transações
+    </button>
+
+  </div>
+
+}
+
 
   @if (mensagemSucesso) {
 
@@ -49,9 +77,10 @@
 
 
   <app-transaction-filters
-    (aplicarFiltros)="aplicarFiltros($event)"
-    (limparFiltros)="limparFiltros()"
-  />
+  [options]="opcoesFiltros"
+  (aplicarFiltros)="aplicarFiltros($event)"
+  (limparFiltros)="limparFiltros()"
+/>
 
 
   @if (carregando) {
@@ -85,7 +114,7 @@
       <div>
 
         <span>
-          Soma dos valores
+          Total de gastos
         </span>
 
         <strong>

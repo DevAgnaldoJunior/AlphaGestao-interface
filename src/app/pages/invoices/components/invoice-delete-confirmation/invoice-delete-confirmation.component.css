@@ -1,0 +1,204 @@
+.modal-backdrop {
+  position: fixed;
+
+  inset: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 24px;
+
+  background-color:
+    rgba(16, 24, 40, 0.55);
+
+  backdrop-filter:
+    blur(2px);
+
+  z-index: 1400;
+}
+
+
+.confirmation-card {
+  width: min(
+    460px,
+    100%
+  );
+
+  padding: 28px;
+
+  border-radius: 18px;
+
+  background-color:
+    var(--color-surface);
+
+  box-shadow:
+    0 24px 48px
+    rgba(16, 24, 40, 0.2);
+
+  text-align: center;
+}
+
+
+.warning-icon {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 54px;
+
+  height: 54px;
+
+  margin:
+    0 auto 18px;
+
+  border-radius: 50%;
+
+  background-color:
+    #fef3f2;
+
+  color:
+    var(--color-danger);
+
+  font-size: 23px;
+
+  font-weight: 700;
+}
+
+
+h2 {
+  margin:
+    0 0 10px;
+
+  font-size: 21px;
+}
+
+
+.description {
+  margin:
+    0 0 18px;
+
+  color:
+    var(--color-text-secondary);
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+
+.description strong {
+  color:
+    var(--color-text-primary);
+}
+
+
+.warning-box {
+  padding: 14px;
+
+  margin-bottom: 22px;
+
+  border:
+    1px solid #fecdca;
+
+  border-radius: 10px;
+
+  background-color:
+    #fef3f2;
+
+  text-align: left;
+}
+
+
+.warning-box strong {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #b42318;
+
+  font-size: 12px;
+}
+
+
+.warning-box p {
+  margin: 0;
+
+  color: #b42318;
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+
+.actions {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 10px;
+}
+
+
+.secondary-button,
+.danger-button {
+  height: 42px;
+
+  padding: 0 16px;
+
+  border-radius: 9px;
+
+  font-weight: 600;
+}
+
+
+.secondary-button {
+  border:
+    1px solid
+    var(--color-border);
+
+  background-color:
+    #ffffff;
+
+  color:
+    var(--color-text-primary);
+}
+
+
+.danger-button {
+  border: none;
+
+  background-color:
+    var(--color-danger);
+
+  color: #ffffff;
+}
+
+
+.secondary-button:disabled,
+.danger-button:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+}
+
+
+@media (max-width: 480px) {
+
+  .actions {
+    flex-direction:
+      column-reverse;
+  }
+
+
+  .secondary-button,
+  .danger-button {
+    width: 100%;
+  }
+
+}

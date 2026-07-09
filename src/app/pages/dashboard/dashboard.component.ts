@@ -1,3 +1,12 @@
+
+import {
+  TransactionFilterOptions
+} from '../../core/models/transaction.model';
+
+import {
+  TransactionsService
+} from '../../core/services/transactions.service';
+
 import {
   Component,
   OnInit,
@@ -73,6 +82,8 @@ export class DashboardComponent implements OnInit {
     DashboardService
   );
 
+  private readonly transactionsService = inject(TransactionsService);
+  opcoesFiltros: TransactionFilterOptions | null = null;
 
   dashboard: DashboardResponse | null = null;
 
@@ -82,6 +93,8 @@ export class DashboardComponent implements OnInit {
 
 
   ngOnInit(): void {
+
+    this.carregarOpcoesDosFiltros();
 
     this.carregarDashboard();
   }
@@ -122,6 +135,30 @@ export class DashboardComponent implements OnInit {
 
           this.carregando = false;
         }
+      });
+  }
+
+  carregarOpcoesDosFiltros(): void {
+
+    this.transactionsService
+      .buscarOpcoesDosFiltros()
+      .subscribe({
+
+        next: (response) => {
+
+          this.opcoesFiltros =
+            response;
+        },
+
+
+        error: (error) => {
+
+          console.error(
+            'Erro ao carregar opções dos filtros:',
+            error
+          );
+        }
+
       });
   }
 

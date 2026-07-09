@@ -18,8 +18,9 @@
 
 
   <app-dashboard-filters
-    (aplicarFiltros)="aplicarFiltros($event)"
-    (limparFiltros)="limparFiltros()"
+  [options]="opcoesFiltros"
+  (aplicarFiltros)="aplicarFiltros($event)"
+  (limparFiltros)="limparFiltros()"
   />
 
 

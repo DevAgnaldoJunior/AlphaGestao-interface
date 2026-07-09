@@ -1,0 +1,104 @@
+@if (
+  open
+  &&
+  invoice
+) {
+
+  <div
+    class="modal-backdrop"
+    (click)="cancelar.emit()"
+  >
+
+    <section
+      class="confirmation-card"
+      (click)="$event.stopPropagation()"
+    >
+
+      <div class="warning-icon">
+        !
+      </div>
+
+
+      <h2>
+        Excluir fatura?
+      </h2>
+
+
+      <p class="description">
+
+        A fatura
+
+        <strong>
+          {{ invoice.filename }}
+        </strong>
+
+        no valor de
+
+        <strong>
+          {{
+            formatarMoeda(
+              invoice.total_amount
+            )
+          }}
+        </strong>
+
+        será excluída.
+
+      </p>
+
+
+      <div class="warning-box">
+
+        <strong>
+          Atenção
+        </strong>
+
+        <p>
+          As
+          {{ invoice.total_transactions }}
+          transações vinculadas a esta
+          fatura também serão excluídas.
+          Esta ação não pode ser desfeita.
+        </p>
+
+      </div>
+
+
+      <div class="actions">
+
+        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="deleting"
+          (click)="cancelar.emit()"
+        >
+          Cancelar
+        </button>
+
+
+        <button
+          type="button"
+          class="danger-button"
+          [disabled]="deleting"
+          (click)="confirmar.emit()"
+        >
+
+          @if (deleting) {
+
+            Excluindo...
+
+          } @else {
+
+            Excluir fatura
+
+          }
+
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+}
