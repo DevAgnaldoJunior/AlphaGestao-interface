@@ -2,39 +2,48 @@
 
   <div class="header-context">
 
-    <strong>
-      Visão financeira
-    </strong>
+    <span class="context-label">
+      Alpha Gestão
+    </span>
 
-    <span>
-      Acompanhe seus gastos e decisões em um só lugar.
+    <span class="context-description">
+      Controle financeiro pessoal
     </span>
 
   </div>
 
 
-  <div class="header-actions">
+  <div class="user-area">
+
+    <div class="user-avatar">
+
+      {{ obterIniciais() }}
+
+    </div>
+
+
+    <div class="user-info">
+
+      <strong>
+        {{ usuario?.name || 'Usuário' }}
+      </strong>
+
+      <span>
+        {{ usuario?.email || '' }}
+      </span>
+
+    </div>
+
 
     <button
       type="button"
-      class="icon-button"
-      aria-label="Notificações"
+      class="logout-button"
+      title="Sair do sistema"
+      aria-label="Sair do sistema"
+      (click)="sair()"
     >
-
-      <span>
-        ◉
-      </span>
-
+      Sair
     </button>
-
-
-    <div class="profile-placeholder">
-
-      <div class="avatar">
-        A
-      </div>
-
-    </div>
 
   </div>
 

@@ -1,0 +1,91 @@
+<main class="auth-layout">
+
+  <section class="carousel-panel">
+
+    <div class="carousel-images">
+
+      @for (
+        imagem of imagens;
+        track imagem.src;
+        let indice = $index
+      ) {
+
+        <img
+          class="carousel-image"
+          [class.active]="indice === indiceAtual"
+          [src]="imagem.src"
+          [alt]="imagem.alt"
+        >
+
+      }
+
+    </div>
+
+
+    <div class="carousel-overlay"></div>
+
+
+    <div class="brand-content">
+
+      <div class="brand-mark">
+        <img src="/logo.png" alt="logo">
+      </div>
+
+
+      <div class="brand-text">
+
+        <h1>
+          Alpha Gestão
+        </h1>
+
+
+        <p>
+          Clareza para entender seus gastos
+          e tomar decisões financeiras melhores.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="carousel-footer">
+
+      <span class="brand-footer-text">
+        Controle financeiro inteligente
+      </span>
+
+
+      <div class="carousel-indicators">
+
+        @for (
+          imagem of imagens;
+          track imagem.src;
+          let indice = $index
+        ) {
+
+          <button
+            type="button"
+            class="indicator"
+            [class.active]="indice === indiceAtual"
+            [attr.aria-label]="'Mostrar imagem ' + (indice + 1)"
+            (click)="selecionarImagem(indice)"
+          >
+          </button>
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="auth-content">
+
+    <router-outlet />
+
+  </section>
+
+</main>

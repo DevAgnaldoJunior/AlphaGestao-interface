@@ -47,6 +47,10 @@
   font-weight: 700;
 }
 
+.brand-symbol img{
+ width: 36px;
+ border-radius: 12px;
+}
 
 .brand-content {
   display: flex;

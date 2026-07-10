@@ -1,0 +1,235 @@
+<section class="register-container">
+
+  <div class="register-header">
+
+    <span class="eyebrow">
+      Criar conta
+    </span>
+
+
+    <h1>
+      Comece no Alpha Gestão
+    </h1>
+
+
+    <p>
+      Crie sua conta para organizar suas
+      faturas e acompanhar seus gastos.
+    </p>
+
+  </div>
+
+
+  <form
+    class="register-form"
+    (ngSubmit)="cadastrar()"
+  >
+
+    <div class="form-field">
+
+      <label for="name">
+        Nome
+      </label>
+
+
+      <input
+        id="name"
+        name="name"
+        type="text"
+        autocomplete="name"
+        placeholder="Seu nome"
+        [(ngModel)]="nome"
+        [disabled]="carregando"
+      >
+
+    </div>
+
+
+    <div class="form-field">
+
+      <label for="registerEmail">
+        E-mail
+      </label>
+
+
+      <input
+        id="registerEmail"
+        name="email"
+        type="email"
+        autocomplete="email"
+        placeholder="seu@email.com"
+        [(ngModel)]="email"
+        [disabled]="carregando"
+      >
+
+    </div>
+
+
+    <div class="form-field">
+
+      <label for="registerPassword">
+        Senha
+      </label>
+
+
+      <div class="password-field">
+
+        <input
+          id="registerPassword"
+          name="password"
+          [type]="senhaVisivel ? 'text' : 'password'"
+          autocomplete="new-password"
+          placeholder="Mínimo de 8 caracteres"
+          [(ngModel)]="senha"
+          [disabled]="carregando"
+        >
+
+
+        <button
+          type="button"
+          class="password-toggle"
+          (click)="alternarSenha()"
+        >
+
+          @if (senhaVisivel) {
+
+            Ocultar
+
+          } @else {
+
+            Mostrar
+
+          }
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <div class="form-field">
+
+      <label for="passwordConfirmation">
+        Confirmar senha
+      </label>
+
+
+      <div class="password-field">
+
+        <input
+          id="passwordConfirmation"
+          name="passwordConfirmation"
+          [type]="confirmacaoVisivel ? 'text' : 'password'"
+          autocomplete="new-password"
+          placeholder="Digite novamente a senha"
+          [(ngModel)]="confirmacaoSenha"
+          [disabled]="carregando"
+        >
+
+
+        <button
+          type="button"
+          class="password-toggle"
+          (click)="alternarConfirmacao()"
+        >
+
+          @if (confirmacaoVisivel) {
+
+            Ocultar
+
+          } @else {
+
+            Mostrar
+
+          }
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <label class="privacy-consent">
+
+      <input
+        type="checkbox"
+        name="privacyAcceptance"
+        [(ngModel)]="aceitePrivacidade"
+        [disabled]="carregando"
+      >
+
+
+      <span>
+
+        Li e aceito os
+
+        <a
+          href="#"
+          (click)="$event.preventDefault()"
+        >
+          Termos de Uso
+        </a>
+
+        e declaro que li o
+
+        <a
+          href="#"
+          (click)="$event.preventDefault()"
+        >
+          Aviso de Privacidade
+        </a>.
+
+      </span>
+
+    </label>
+
+
+    @if (mensagemErro) {
+
+      <div class="error-message">
+
+        {{ mensagemErro }}
+
+      </div>
+
+    }
+
+
+    <button
+      type="submit"
+      class="register-button"
+      [disabled]="
+        carregando
+        ||
+        !aceitePrivacidade
+      "
+    >
+
+      @if (carregando) {
+
+        Criando conta...
+
+      } @else {
+
+        Criar conta
+
+      }
+
+    </button>
+
+  </form>
+
+
+  <p class="login-link">
+
+    Já possui uma conta?
+
+    <a routerLink="/login">
+      Entrar
+    </a>
+
+  </p>
+
+</section>

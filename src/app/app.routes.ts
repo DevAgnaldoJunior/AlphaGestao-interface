@@ -3,8 +3,16 @@ import {
 } from '@angular/router';
 
 import {
+  AuthLayoutComponent
+} from './layout/auth-layout/auth-layout.component';
+
+import {
   MainLayoutComponent
 } from './layout/main-layout/main-layout.component';
+
+import {
+  LoginComponent
+} from './pages/auth/login/login.component';
 
 import {
   DashboardComponent
@@ -18,63 +26,118 @@ import {
   InvoicesComponent
 } from './pages/invoices/invoices.component';
 
+import {
+  authGuard
+} from './core/guards/auth.guard';
+
+import {
+  guestGuard
+} from './core/guards/guest.guard';
+
+import {
+  RegisterComponent
+} from './pages/auth/register/register.component';
+
 
 export const routes: Routes = [
 
-  /*
-   * Futuramente:
-   *
-   * {
-   *   path: 'login',
-   *   component: AuthLayoutComponent,
-   *   children: [
-   *     {
-   *       path: '',
-   *       component: LoginComponent
-   *     }
-   *   ]
-   * }
-   *
-   */
+  {
+    path: '',
+
+    redirectTo:
+      'dashboard',
+
+    pathMatch:
+      'full'
+  },
 
 
   {
     path: '',
 
-    component: MainLayoutComponent,
+    component:
+      AuthLayoutComponent,
 
     children: [
+
       {
-        path: '',
+        path: 'login',
 
-        redirectTo: 'dashboard',
+        component: LoginComponent,
 
-        pathMatch: 'full'
+        canActivate: [
+          guestGuard
+        ],
+
+        title:
+          'Login | Alpha Gestão'
       },
 
-      {
-        path: 'dashboard',
-
-        component: DashboardComponent,
-
-        title: 'Dashboard | Alpha Gestão'
-      },
 
       {
-        path: 'transactions',
+        path: 'register',
 
-        component: TransactionsComponent,
+        component: RegisterComponent,
 
-        title: 'Transações | Alpha Gestão'
-      },
+        canActivate: [
+          guestGuard
+        ],
 
-      {
-        path: 'invoices',
-
-        component: InvoicesComponent,
-
-        title: 'Faturas | Alpha Gestão'
+        title:
+          'Cadastro | Alpha Gestão'
       }
+
+    ]
+  },
+
+
+  {
+    path: '',
+
+    component:
+      MainLayoutComponent,
+
+    canActivate: [
+      authGuard
+    ],
+
+    children: [
+
+      {
+        path:
+          'dashboard',
+
+        component:
+          DashboardComponent,
+
+        title:
+          'Dashboard | Alpha Gestão'
+      },
+
+
+      {
+        path:
+          'transactions',
+
+        component:
+          TransactionsComponent,
+
+        title:
+          'Transações | Alpha Gestão'
+      },
+
+
+      {
+        path:
+          'invoices',
+
+        component:
+          InvoicesComponent,
+
+        title:
+          'Faturas | Alpha Gestão'
+      }
+
     ]
   },
 
@@ -82,6 +145,8 @@ export const routes: Routes = [
   {
     path: '**',
 
-    redirectTo: 'dashboard'
+    redirectTo:
+      'dashboard'
   }
+
 ];
