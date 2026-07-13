@@ -1,20 +1,23 @@
-<aside class="sidebar">
+<aside
+  class="sidebar"
+  [class.open]="aberta"
+>
 
-  <div class="brand">
+  <div class="sidebar-brand">
 
-    <div class="brand-symbol">
-      <img src="/logo.png" alt="logo">
+    <div class="brand-icon">
+      💵
     </div>
 
 
-    <div class="brand-content">
+    <div class="brand-copy">
 
       <strong>
         Alpha Gestão
       </strong>
 
       <span>
-        --
+        Finanças pessoais
       </span>
 
     </div>
@@ -22,60 +25,69 @@
   </div>
 
 
-  <nav class="navigation">
+  <nav class="sidebar-nav">
 
-    <span class="navigation-title">
-      Principal
-    </span>
+    <a
+      routerLink="/dashboard"
+      routerLinkActive="active"
+      (click)="aoNavegar()"
+    >
 
+      <span class="nav-icon">
+        ◫
+      </span>
 
-    <div class="navigation-list">
+      <span>
+        Dashboard
+      </span>
 
-      @for (
-        item of itemsMenu;
-        track item.route
-      ) {
-
-        <a
-          class="navigation-item"
-          [routerLink]="item.route"
-          routerLinkActive="active"
-        >
-
-          <span class="navigation-icon">
-            {{ item.icon }}
-          </span>
+    </a>
 
 
-          <span class="navigation-label">
-            {{ item.label }}
-          </span>
+    <a
+      routerLink="/transactions"
+      routerLinkActive="active"
+      (click)="aoNavegar()"
+    >
 
-        </a>
+      <span class="nav-icon">
+        ↔
+      </span>
 
-      }
+      <span>
+        Transações
+      </span>
 
-    </div>
+    </a>
+
+
+    <a
+      routerLink="/invoices"
+      routerLinkActive="active"
+      (click)="aoNavegar()"
+    >
+
+      <span class="nav-icon">
+        ▤
+      </span>
+
+      <span>
+        Faturas
+      </span>
+
+    </a>
 
   </nav>
 
 
   <div class="sidebar-footer">
 
-    <button
-      class="sidebar-action"
-      type="button"
-    >
-
-      <span class="navigation-icon">
-        ⚙
-      </span>
-
-      <span class="navigation-label">
-        Configurações
-      </span>
-
-    </button>
+    <a href="">
+      <span>
+      Saiba mais
+    </span>
+    </a>
+    
 
   </div>
 

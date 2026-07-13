@@ -1,10 +1,30 @@
 <div class="app-shell">
 
-  <app-sidebar />
+  <app-sidebar
+    [aberta]="sidebarAberta"
+    (navegou)="fecharSidebar()"
+  />
+
+
+  @if (sidebarAberta) {
+
+    <button
+      type="button"
+      class="sidebar-overlay"
+      aria-label="Fechar menu lateral"
+      (click)="fecharSidebar()"
+    >
+    </button>
+
+  }
+
 
   <div class="main-area">
 
-    <app-header />
+    <app-header
+      (alternarMenu)="alternarSidebar()"
+    />
+
 
     <main class="page-content">
 

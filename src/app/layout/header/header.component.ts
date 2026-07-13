@@ -1,5 +1,7 @@
 import {
   Component,
+  EventEmitter,
+  Output,
   inject
 } from '@angular/core';
 
@@ -39,8 +41,19 @@ export class HeaderComponent {
     inject(Router);
 
 
+  @Output()
+  alternarMenu =
+    new EventEmitter<void>();
+
+
   usuario: AuthUser | null =
     this.authService.obterUsuario();
+
+
+  abrirOuFecharMenu(): void {
+
+    this.alternarMenu.emit();
+  }
 
 
   sair(): void {
@@ -62,7 +75,7 @@ export class HeaderComponent {
 
     if (!nome) {
 
-      return 'N/D';
+      return 'AG';
     }
 
 
@@ -81,7 +94,9 @@ export class HeaderComponent {
     return (
       partes[0][0]
       +
-      partes[partes.length - 1][0]
+      partes[
+        partes.length - 1
+      ][0]
     )
       .toUpperCase();
   }

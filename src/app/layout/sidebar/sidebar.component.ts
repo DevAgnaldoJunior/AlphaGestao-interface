@@ -1,20 +1,14 @@
 import {
-  Component
+  Component,
+  EventEmitter,
+  Input,
+  Output
 } from '@angular/core';
 
 import {
   RouterLink,
   RouterLinkActive
 } from '@angular/router';
-
-
-interface ItemMenu {
-  label: string;
-
-  route: string;
-
-  icon: string;
-}
 
 
 @Component({
@@ -27,36 +21,26 @@ interface ItemMenu {
     RouterLinkActive
   ],
 
-  templateUrl: './sidebar.component.html',
+  templateUrl:
+    './sidebar.component.html',
 
-  styleUrl: './sidebar.component.css'
+  styleUrl:
+    './sidebar.component.css'
 })
 export class SidebarComponent {
 
-  readonly itemsMenu: ItemMenu[] = [
-    {
-      label: 'Dashboard',
+  @Input()
+  aberta = false;
 
-      route: '/dashboard',
 
-      icon: '▦'
-    },
+  @Output()
+  navegou =
+    new EventEmitter<void>();
 
-    {
-      label: 'Transações',
 
-      route: '/transactions',
+  aoNavegar(): void {
 
-      icon: '⇄'
-    },
-
-    {
-      label: 'Faturas',
-
-      route: '/invoices',
-
-      icon: '▤'
-    }
-  ];
+    this.navegou.emit();
+  }
 
 }
