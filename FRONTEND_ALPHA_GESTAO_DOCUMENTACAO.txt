@@ -1,0 +1,770 @@
+DOCUMENTAÇÃO DO FRONTEND — ALPHA GESTÃO
+Versão: 1.0
+Projeto: Alpha Gestão
+Aplicação: Interface Web Angular
+Objetivo: documentar a estrutura, responsabilidades e principais fluxos do frontend.
+
+
+1. VISÃO GERAL
+
+O frontend do Alpha Gestão é uma aplicação web desenvolvida em Angular, responsável por fornecer a interface de uso do sistema de gestão financeira pessoal.
+
+A aplicação permite ao usuário:
+- realizar login;
+- criar conta;
+- aceitar os termos obrigatórios de privacidade;
+- visualizar dashboard financeiro;
+- importar e consultar faturas;
+- visualizar, filtrar, cadastrar, editar e excluir transações;
+- navegar por uma interface protegida por autenticação.
+
+A comunicação com o backend é feita por meio de requisições HTTP para a API FastAPI.
+
+
+2. TECNOLOGIAS UTILIZADAS
+
+- Angular
+- TypeScript
+- HTML
+- CSS
+- Angular Router
+- Angular HttpClient
+- FormsModule
+- Interceptors HTTP
+- Guards de rota
+- LocalStorage para persistência do token JWT
+
+
+3. ESTRUTURA PRINCIPAL DO PROJETO
+
+Estrutura resumida:
+
+src/
+└── app/
+    ├── core/
+    │   ├── models/
+    │   ├── services/
+    │   ├── guards/
+    │   └── interceptors/
+    │
+    ├── layout/
+    │   ├── auth-layout/
+    │   ├── main-layout/
+    │   ├── header/
+    │   └── sidebar/
+    │
+    ├── pages/
+    │   ├── auth/
+    │   │   ├── login/
+    │   │   └── register/
+    │   │
+    │   ├── dashboard/
+    │   ├── invoices/
+    │   └── transactions/
+    │
+    ├── shared/
+    │   └── components/
+    │
+    ├── app.component.*
+    ├── app.config.ts
+    └── app.routes.ts
+
+
+4. CONFIGURAÇÃO DA APLICAÇÃO
+
+4.1. AppComponent
+
+O AppComponent é neutro e atua apenas como ponto de entrada da aplicação.
+
+Responsabilidade:
+- renderizar o RouterOutlet;
+- não conter regras de layout;
+- não conter lógica de autenticação;
+- não conter sidebar, header ou footer fixos.
+
+Essa decisão permite separar corretamente os layouts públicos e privados.
+
+
+4.2. app.config.ts
+
+Arquivo responsável por registrar os providers globais da aplicação.
+
+Responsabilidades:
+- configurar o roteamento;
+- configurar o HttpClient;
+- registrar o interceptor de autenticação;
+- configurar o controle de zona do Angular.
+
+O interceptor é registrado globalmente para incluir automaticamente o token JWT nas requisições privadas.
+
+
+5. ROTAS DA APLICAÇÃO
+
+Arquivo principal:
+
+src/app/app.routes.ts
+
+A aplicação utiliza dois layouts principais:
+
+5.1. AuthLayoutComponent
+
+Usado nas rotas públicas de autenticação.
+
+Rotas:
+- /login
+- /register
+
+Características:
+- não exibe sidebar;
+- não exibe header da área logada;
+- possui layout próprio para login e cadastro;
+- pode conter carrossel visual no painel lateral.
+
+
+5.2. MainLayoutComponent
+
+Usado nas rotas privadas da aplicação.
+
+Rotas:
+- /dashboard
+- /transactions
+- /invoices
+
+Características:
+- exibe sidebar;
+- exibe header;
+- protege o acesso com authGuard;
+- contém o conteúdo principal via RouterOutlet.
+
+
+5.3. Rotas públicas
+
+/login
+
+Responsável por autenticar o usuário.
+
+/register
+
+Responsável por cadastrar novos usuários, exigindo aceite obrigatório dos Termos de Uso e ciência do Aviso de Privacidade.
+
+
+5.4. Rotas privadas
+
+/dashboard
+
+Exibe visão analítica dos gastos do usuário.
+
+/transactions
+
+Permite consultar, filtrar, cadastrar, editar e excluir transações.
+
+/invoices
+
+Permite importar, listar, visualizar detalhes e excluir faturas.
+
+
+6. AUTENTICAÇÃO
+
+6.1. Fluxo de login
+
+O usuário informa:
+- e-mail;
+- senha.
+
+O frontend envia os dados para:
+
+POST /api/v1/auth/login
+
+Em caso de sucesso, a API retorna:
+- access_token;
+- token_type;
+- dados básicos do usuário.
+
+O frontend salva:
+- token JWT em localStorage;
+- dados do usuário em localStorage.
+
+Depois disso, o usuário é redirecionado para /dashboard.
+
+
+6.2. Persistência da sessão
+
+As informações são armazenadas no navegador com as chaves:
+
+alpha_access_token
+alpha_user
+
+O token é utilizado pelo interceptor para autenticar as próximas chamadas à API.
+
+
+6.3. Logout
+
+O logout remove do localStorage:
+- token JWT;
+- dados do usuário.
+
+Depois disso, o usuário é redirecionado para /login.
+
+
+7. CADASTRO DE USUÁRIO
+
+Tela:
+
+src/app/pages/auth/register/
+
+Campos:
+- nome;
+- e-mail;
+- senha;
+- confirmação de senha;
+- aceite dos Termos de Uso e ciência do Aviso de Privacidade.
+
+Regras no frontend:
+- todos os campos são obrigatórios;
+- a senha deve ter no mínimo 8 caracteres;
+- a confirmação deve ser igual à senha;
+- o botão de cadastro só é habilitado após o aceite;
+- a API também valida o aceite, evitando fraude por chamada direta.
+
+Endpoint utilizado:
+
+POST /api/v1/auth/register
+
+Após cadastro bem-sucedido, o usuário é redirecionado para /login.
+
+
+8. GUARDS
+
+8.1. authGuard
+
+Protege as rotas privadas.
+
+Regra:
+- se houver token no localStorage, permite acesso;
+- se não houver token, redireciona para /login.
+
+Usado em:
+- /dashboard
+- /transactions
+- /invoices
+
+
+8.2. guestGuard
+
+Protege as rotas públicas contra usuários já autenticados.
+
+Regra:
+- se o usuário não estiver autenticado, permite acesso;
+- se o usuário já estiver autenticado, redireciona para /dashboard.
+
+Usado em:
+- /login
+- /register
+
+
+9. INTERCEPTOR DE AUTENTICAÇÃO
+
+Arquivo:
+
+src/app/core/interceptors/auth.interceptor.ts
+
+Responsabilidades:
+- buscar o token JWT no AuthService;
+- adicionar o header Authorization nas requisições autenticadas;
+- redirecionar para /login em caso de erro 401 nas rotas privadas;
+- evitar interferência indevida na rota de login.
+
+Header enviado:
+
+Authorization: Bearer <token>
+
+
+10. SERVICES
+
+10.1. AuthService
+
+Arquivo:
+
+src/app/core/services/auth.service.ts
+
+Responsabilidades:
+- realizar login;
+- realizar cadastro;
+- consultar usuário autenticado;
+- salvar sessão;
+- obter token;
+- obter usuário atual;
+- verificar se o usuário está autenticado;
+- realizar logout.
+
+Principais métodos:
+- login()
+- cadastrar()
+- consultarUsuarioAutenticado()
+- salvarSessao()
+- obterToken()
+- obterUsuario()
+- estaAutenticado()
+- logout()
+
+
+10.2. DashboardService
+
+Arquivo:
+
+src/app/core/services/dashboard.service.ts
+
+Responsabilidades:
+- consultar os dados analíticos do dashboard;
+- enviar filtros opcionais para a API.
+
+Filtros suportados:
+- invoice_id;
+- card;
+- category;
+- start_date;
+- end_date.
+
+Endpoint utilizado:
+
+GET /api/v1/dashboard
+
+
+10.3. TransactionsService
+
+Arquivo:
+
+src/app/core/services/transactions.service.ts
+
+Responsabilidades:
+- consultar transações;
+- consultar opções dinâmicas dos filtros;
+- cadastrar transação manual;
+- editar transação;
+- excluir transação.
+
+Endpoints utilizados:
+- GET /api/v1/transactions/filter
+- GET /api/v1/transactions/filter-options
+- POST /api/v1/transactions/manual
+- PATCH /api/v1/transactions/{transaction_id}
+- DELETE /api/v1/transactions/{transaction_id}
+
+
+10.4. InvoicesService
+
+Arquivo:
+
+src/app/core/services/invoices.service.ts
+
+Responsabilidades:
+- listar faturas;
+- buscar detalhes de uma fatura;
+- importar fatura;
+- excluir fatura.
+
+Endpoints utilizados:
+- GET /api/v1/invoices
+- GET /api/v1/invoices/{invoice_id}
+- POST /api/v1/invoices/import
+- DELETE /api/v1/invoices/{invoice_id}
+
+
+11. MODELS
+
+Os models ficam em:
+
+src/app/core/models/
+
+Objetivo:
+- tipar as respostas da API;
+- padronizar os contratos de dados;
+- reduzir erros de integração;
+- facilitar manutenção e autocomplete no TypeScript.
+
+Principais arquivos:
+- auth.model.ts
+- dashboard.model.ts
+- transaction.model.ts
+- invoice.model.ts
+
+
+12. LAYOUTS
+
+12.1. AuthLayoutComponent
+
+Usado para telas públicas.
+
+Responsabilidades:
+- exibir layout próprio de autenticação;
+- renderizar login e cadastro via RouterOutlet;
+- exibir painel visual lateral;
+- suportar carrossel de imagens na área pública.
+
+As imagens do carrossel devem ficar em:
+
+public/carrosel/
+
+Exemplo de acesso:
+
+/carrosel/imagem1.jpg
+
+
+12.2. MainLayoutComponent
+
+Usado para área autenticada.
+
+Responsabilidades:
+- controlar sidebar;
+- controlar menu hambúrguer em telas menores;
+- renderizar HeaderComponent;
+- renderizar SidebarComponent;
+- renderizar conteúdo privado via RouterOutlet.
+
+
+13. HEADER
+
+Arquivo:
+
+src/app/layout/header/
+
+Responsabilidades:
+- exibir identificação do sistema;
+- exibir usuário logado;
+- exibir botão de logout;
+- emitir evento para abrir ou fechar o menu lateral em telas menores.
+
+Em telas menores, o Header exibe o botão hambúrguer para abrir a sidebar.
+
+
+14. SIDEBAR
+
+Arquivo:
+
+src/app/layout/sidebar/
+
+Responsabilidades:
+- exibir navegação principal;
+- destacar a rota ativa;
+- permitir acesso às páginas privadas.
+
+Itens:
+- Dashboard;
+- Transações;
+- Faturas.
+
+Em telas menores, a sidebar fica oculta e abre como menu lateral deslizante.
+
+
+15. MENU HAMBÚRGUER
+
+O menu hambúrguer é controlado pelo MainLayoutComponent.
+
+Fluxo:
+1. usuário clica no botão do Header;
+2. Header emite evento;
+3. MainLayoutComponent altera o estado da sidebar;
+4. Sidebar abre ou fecha;
+5. Overlay fecha o menu ao clicar fora.
+
+Essa abordagem mantém o estado de layout centralizado no componente responsável pela estrutura da aplicação.
+
+
+16. DASHBOARD
+
+Tela:
+
+src/app/pages/dashboard/
+
+Responsabilidades:
+- exibir visão geral dos gastos;
+- apresentar indicadores financeiros;
+- listar distribuição por categoria;
+- listar distribuição por cartão;
+- listar ranking de estabelecimentos;
+- exibir insights gerados pelo backend;
+- permitir filtragem por período, cartão e categoria.
+
+Principais dados exibidos:
+- total gasto;
+- gasto líquido;
+- quantidade de compras;
+- ticket médio;
+- maior compra;
+- distribuição por categoria;
+- distribuição por cartão;
+- ranking de estabelecimentos;
+- insights destacados;
+- insights adicionais.
+
+A tela também possui um botão fictício de recurso Pro:
+
+“Gerar insights com IA”
+
+Esse botão não executa ação. Ele simula uma funcionalidade futura da versão Pro.
+
+
+17. FILTROS DO DASHBOARD
+
+Os filtros permitem consultar análises específicas.
+
+Filtros:
+- data inicial;
+- data final;
+- cartão;
+- categoria.
+
+As opções de cartões e categorias são carregadas dinamicamente a partir da API de transações.
+
+
+18. TRANSAÇÕES
+
+Tela:
+
+src/app/pages/transactions/
+
+Responsabilidades:
+- listar transações;
+- filtrar transações;
+- cadastrar lançamento avulso;
+- editar transação;
+- excluir transação;
+- identificar origem da transação.
+
+Origens possíveis:
+- fatura;
+- lançamento avulso.
+
+Tipos possíveis:
+- compra;
+- estorno;
+- pagamento;
+- financiamento.
+
+
+19. FILTROS DE TRANSAÇÕES
+
+Filtros disponíveis:
+- data inicial;
+- data final;
+- cartão;
+- categoria;
+- tipo.
+
+As opções são carregadas dinamicamente pelo endpoint:
+
+GET /api/v1/transactions/filter-options
+
+Isso evita valores fixos no frontend e melhora a adaptação aos dados reais do usuário.
+
+
+20. CADASTRO MANUAL DE TRANSAÇÃO
+
+O usuário pode cadastrar uma compra manual sem vínculo obrigatório com fatura.
+
+Campos:
+- data da transação;
+- cartão;
+- descrição;
+- valor;
+- categoria.
+
+A transação criada manualmente é enviada para:
+
+POST /api/v1/transactions/manual
+
+
+21. EDIÇÃO DE TRANSAÇÃO
+
+A edição utiliza endpoint genérico:
+
+PATCH /api/v1/transactions/{transaction_id}
+
+Permite atualizar:
+- data;
+- cartão;
+- descrição;
+- valor;
+- tipo;
+- categoria.
+
+A edição funciona para transações importadas e lançamentos manuais.
+
+
+22. EXCLUSÃO DE TRANSAÇÃO
+
+A exclusão utiliza endpoint genérico:
+
+DELETE /api/v1/transactions/{transaction_id}
+
+Antes de excluir, a interface exibe confirmação para evitar remoções acidentais.
+
+
+23. FATURAS
+
+Tela:
+
+src/app/pages/invoices/
+
+Responsabilidades:
+- importar fatura;
+- listar faturas importadas;
+- visualizar detalhes;
+- excluir fatura;
+- acessar transações vinculadas à fatura.
+
+A exclusão da fatura remove também as transações associadas, conforme regra aplicada no backend.
+
+
+24. IMPORTAÇÃO DE FATURA
+
+A importação envia um arquivo para:
+
+POST /api/v1/invoices/import
+
+O frontend utiliza FormData para enviar o arquivo.
+
+Após a importação, a lista de faturas é atualizada.
+
+
+25. DETALHES DA FATURA
+
+A tela de detalhes mostra:
+- metadados da fatura;
+- valor total;
+- quantidade de transações;
+- resumo por categoria;
+- lista de transações vinculadas.
+
+Também existe ação para navegar para a página de transações já filtrada pela fatura.
+
+
+26. EXCLUSÃO DE FATURA
+
+A exclusão exige confirmação do usuário.
+
+Endpoint utilizado:
+
+DELETE /api/v1/invoices/{invoice_id}
+
+Após exclusão bem-sucedida:
+- a fatura é removida da lista;
+- o painel de detalhes é limpo;
+- as transações vinculadas deixam de existir.
+
+
+27. RESPONSIVIDADE
+
+A aplicação possui comportamento responsivo.
+
+Desktop:
+- sidebar fixa;
+- header completo;
+- conteúdo com espaçamento amplo.
+
+Tablet e mobile:
+- sidebar oculta;
+- botão hambúrguer no Header;
+- menu lateral deslizante;
+- overlay para fechar o menu;
+- cards e filtros adaptados em uma ou duas colunas.
+
+
+28. ESTILIZAÇÃO
+
+A aplicação utiliza variáveis CSS globais para manter consistência visual.
+
+Principais variáveis:
+- --color-primary
+- --color-primary-hover
+- --color-primary-soft
+- --color-background
+- --color-surface
+- --color-sidebar
+- --color-text-primary
+- --color-text-secondary
+- --color-border
+- --shadow-card
+- --sidebar-width
+
+Benefícios:
+- padronização visual;
+- manutenção simplificada;
+- reaproveitamento entre componentes.
+
+
+29. BOAS PRÁTICAS APLICADAS
+
+29.1. Separação de responsabilidades
+
+Layouts, páginas, services, models, guards e interceptors possuem responsabilidades separadas.
+
+29.2. Tipagem forte
+
+As respostas da API são representadas por interfaces TypeScript.
+
+29.3. Rotas protegidas
+
+O acesso às páginas privadas é controlado por guard.
+
+29.4. Token centralizado
+
+O token é gerenciado pelo AuthService e aplicado automaticamente pelo interceptor.
+
+29.5. Componentes independentes
+
+Cada página concentra apenas sua regra de apresentação e interação.
+
+29.6. Filtros dinâmicos
+
+Cartões, categorias e tipos são carregados da API, evitando valores estáticos.
+
+29.7. Interface responsiva
+
+A aplicação se adapta para desktop, tablet e mobile.
+
+29.8. Confirmações para exclusão
+
+A interface exige confirmação antes de remover faturas ou transações.
+
+
+30. LIMITAÇÕES ATUAIS
+
+- O botão de IA Pro no dashboard é apenas visual e não executa ação.
+- Os links de Termos de Uso e Aviso de Privacidade ainda precisam apontar para documentos reais ou páginas dedicadas.
+- O isolamento multiusuário dos dados depende da implementação completa no backend e no frontend.
+- O localStorage é usado para persistir token, mas uma evolução futura pode considerar estratégias adicionais de segurança.
+
+
+31. PRÓXIMAS MELHORIAS RECOMENDADAS
+
+1. Associar faturas e transações ao usuário autenticado.
+2. Garantir que o dashboard exiba apenas dados do usuário logado.
+3. Criar páginas reais para Termos de Uso e Aviso de Privacidade.
+4. Criar modal explicativo para a funcionalidade Pro.
+5. Implementar integração Dashboard → Transações por filtros clicáveis.
+6. Melhorar tratamento global de erros.
+7. Adicionar feedback visual para sessão expirada.
+8. Criar testes unitários para services, guards e componentes principais.
+
+
+32. PADRÃO DE MANUTENÇÃO
+
+Ao criar novas funcionalidades, seguir este fluxo:
+
+1. Criar ou atualizar model TypeScript em core/models.
+2. Criar método correspondente no service.
+3. Criar componente ou página responsável pela interface.
+4. Registrar rota, se necessário.
+5. Garantir proteção via guard, se a rota for privada.
+6. Validar comportamento responsivo.
+7. Testar integração com a API.
+
+
+33. RESUMO FINAL
+
+O frontend do Alpha Gestão está organizado em uma arquitetura modular, com separação clara entre autenticação, layout, páginas, services, models e proteção de rotas.
+
+A aplicação já possui base sólida para autenticação, cadastro, navegação privada, dashboard financeiro, gestão de faturas e gestão de transações.
+
+A próxima evolução estrutural mais importante é garantir o isolamento completo dos dados por usuário, para que cada conta visualize apenas suas próprias faturas, transações e análises.
